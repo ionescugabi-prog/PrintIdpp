@@ -1,0 +1,732 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>PrintIdoo – Preview</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f6f7fa;color:#192236}header,footer{padding:18px max(5vw,16px);background:white;display:flex;align-items:center;gap:16px}header button{margin-left:auto}.brand{font-size:30px;font-weight:900;letter-spacing:-1.6px;color:#192236;text-decoration:none}.brand span{color:#0099d6}.brand b{color:#d30070}.brand em{color:#c28a00;font-style:normal}main{max-width:1220px;margin:auto;padding:20px}.hero{padding:clamp(24px,6vw,68px);border-radius:24px;background:linear-gradient(125deg,#102440,#273e66);color:white;position:relative;overflow:hidden}.hero h1{font-size:clamp(36px,6vw,72px);line-height:1.04;margin:16px 0;letter-spacing:-2px}.hero small{color:#79defc;letter-spacing:.13em}.hero p{max-width:450px}.flag{display:inline-block;background:#ffffff20;padding:8px 12px;border-radius:20px;font-size:13px}.panel{background:white;border:1px solid #dfe4ec;border-radius:18px;padding:24px;margin:20px 0}.catalog-head{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}button{background:#1460c8;color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.secondary{color:#24364f;background:#e8edf5}button[aria-pressed=true]{color:white;background:#1460c8}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.product{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;color:#192236;border:1px solid #dfe4ec;padding:12px;gap:8px}.product small{font-weight:400;color:#56647b}.art{height:110px;width:100%;background:#e8effa;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:8px}.art i{width:55%;height:55%;position:absolute;background:linear-gradient(135deg,#05a9de 25%,#fff 25%,#fff 55%,#e30076 55%,#e30076 80%,#ffc700 80%);box-shadow:0 6px 12px #253d5f30;transform:rotate(-12deg)}.art i:nth-child(2){transform:translate(12px,8px) rotate(8deg)}.art i:nth-child(3){transform:translate(-9px,-7px) rotate(-5deg)}.art[data-family=editorial] i,.art[data-family=stationery] i{width:38%;height:75%}.art[data-family=packaging] i{width:36%;height:65%;border-radius:5px}.art[data-family=events] i{background:linear-gradient(135deg,#ffdfb8 50%,#d16d80 50%)}label{display:block;font-weight:600;margin:8px 0}input,select{font:inherit;border:1px solid #c8d0dd;border-radius:8px;padding:10px;background:white;max-width:100%}label input:not([type=checkbox]),label select{display:block;width:100%;margin-top:5px}form,fieldset{display:grid;gap:10px;max-width:520px}fieldset{border:0;padding:0}.price{display:flex;flex-direction:column;gap:8px;margin-top:18px;max-width:520px}.price strong{font-size:32px}.error{padding:12px;background:#ffe8e8;color:#8f1b1b;border-radius:8px}footer{margin-top:20px;color:#556278;font-size:14px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e3a800;outline-offset:2px}
+.draft-summary{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:12px;background:#f1f5f9;border-radius:8px;font-size:13px} [hidden]{display:none!important}
+.cart-line{border-bottom:1px solid #d5dce5;padding:1rem 0}.cart-line label{max-width:12rem}.cart-line button{margin:0.25rem 0.5rem 0.25rem 0}
+.artwork-panel{margin-top:12px;padding:12px;border:1px solid #d6dce4;border-radius:10px}.artwork-panel button{margin:4px}.art-preview{display:block;max-width:100%;max-height:350px;object-fit:contain;margin:12px auto}
+
+header{flex-wrap:wrap}header nav[aria-label]{display:flex;gap:4px;order:1;margin-left:auto}header nav[aria-label] button{margin:0;padding:8px 12px}
+
+.notice{padding:14px 18px;border:1px solid #d6e0ed;background:white;border-radius:12px;color:#40506a}.product[aria-pressed=true]{color:#192236;background:#edf5ff;border:2px solid #1460c8}.product:focus-visible{outline:3px solid #e3a800}.product strong{min-height:2.8em}.catalog-head input{min-width:min(100%,260px)}#dynamic-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 20px;margin-bottom:16px}#draft-summary dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}#draft-summary dd{margin:0;overflow-wrap:anywhere}#config{scroll-margin:20px}#count{color:#56647b;font-size:14px}header nav[aria-label]{margin-bottom:0} @media(max-width:480px){main{padding:12px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product{padding:8px}.product strong{font-size:14px}.art{height:86px}.panel{padding:14px}nav button{padding:8px 10px;font-size:13px}}
+</style></head><body><header><a class="brand" href="#top">Print<span>I</span><b>d</b><em>oo</em></a><span>by Kobol Design</span><nav aria-label="Limbă / Language"><button type="button" class="secondary" id="locale-ro" lang="ro">RO</button><button type="button" class="secondary" id="locale-en" lang="en">EN</button></nav></header><main id="top"><section class="hero"><small data-copy="kicker">TIPOGRAFIE DIGITALĂ ONLINE</small><h1 data-copy="hero">Ideile tale. Printul nostru.</h1><p data-copy="intro">Cărți de vizită, pliante, cataloage și multe altele.</p><p data-copy="market">Livrare exclusiv în România. Prețuri în RON.</p><span class="flag" data-copy="flag">Preview static · fără comenzi reale</span></section><p class="notice" data-copy="notice">Explorează catalogul și configuratorul existent. Această versiune nu calculează prețuri, nu trimite comenzi și nu colectează date.</p><section id="catalog"><div class="catalog-head"><h2 data-copy="heading">Ce imprimăm astăzi?</h2><input id="search" type="search" placeholder="Caută produse" aria-label="Caută produse"></div><nav id="categories" aria-label="Categorii"></nav><p id="count" role="status"></p><div class="products" id="products"></div><section id="config" class="panel" hidden><h2 id="config-title"></h2><p data-copy="candidate">Opțiuni propuse, supuse validării tehnologice.</p><div id="dynamic-fields"></div><ul id="issues" class="error" hidden></ul><button id="summary" class="secondary" data-copy="summary">Rezumat configurație</button><div id="draft-summary" hidden></div></section></section></main><footer><span data-copy="footer">PrintIdoo · by Kobol Design · Mediu demonstrativ</span></footer><script>const I18N=(()=>{
+// PRINT.14A: adapted from GasketLab storefront-languages.ts (protected base locales)
+// and client-language-context.ts / translation-coverage.ts (coverage is separate from availability).
+// Display strings never alter stable product identifiers, configuration values or accepted prices.
+const LOCALES = ['ro', 'en'];
+const DEFAULT_LOCALE = 'ro';
+const MARKET = Object.freeze({ countryCode: 'RO', currency: 'RON', locales: LOCALES, defaultLocale: DEFAULT_LOCALE });
+const isLocale = (value) => value === 'ro' || value === 'en';
+const localeForPath = (path) => path === '/en' ? 'en' : 'ro';
+const localePath = (locale) => locale === 'en' ? '/en' : '/';
+const copyEn = Object.freeze({
+    'PrintIdoo – Preview': 'PrintIdoo – Preview',
+    'Print': 'Print', 'I': 'I', 'd': 'd', 'oo': 'oo', 'by Kobol Design': 'by Kobol Design',
+    'Catalog informativ': 'Information catalogue', 'Deconectare': 'Sign out', 'Editor grafic local': 'Local design editor',
+    'TIPOGRAFIE DIGITALĂ ONLINE': 'ONLINE DIGITAL PRINTING',
+    'Ideile tale.': 'Your ideas.', 'Printul nostru.': 'Our printing.',
+    'Cărți de vizită, pliante, cataloage și multe altele.': 'Business cards, leaflets, catalogues and more.',
+    'Preview local · fără comenzi reale': 'Local preview · no real orders',
+    'Previzualizare locală · fără comenzi reale': 'Local preview · no real orders',
+    'Livrare exclusiv în România. Prețuri în RON.': 'Delivery in Romania only. Prices in RON.',
+    'Cont demonstrativ': 'Demo account', 'E-mail': 'Email', 'Parolă': 'Password', 'Intră în magazin': 'Sign in to the shop',
+    'Ce imprimăm astăzi?': 'What are we printing today?', 'Caută produse': 'Search products', 'Toate': 'All',
+    'Opțiuni candidate, nu capabilități validate. Tarife demonstrative.': 'Proposed options, not validated capabilities. Demo prices.',
+    'Opțiuni candidate, nu capabilități tehnologice validate. Tarifele sunt demonstrative.': 'Proposed options, not validated capabilities. Demo prices.',
+    'Ofertare indisponibilă pentru această configurație. Este necesară validarea operatorului.': 'No automated quote for this configuration. Operator review required.',
+    'Calculează prețul de test': 'Calculate test price', 'Rezumat configurație': 'Configuration summary',
+    'Preț demonstrativ cu TVA': 'Demo price including VAT', 'Adaugă în coș': 'Add to cart', 'Coș de cumpărături': 'Shopping cart',
+    'Total cu TVA:': 'Total including VAT:',
+    'Ofertele expiră după 15 minute; stocul se rezervă numai la confirmare.': 'Quotes expire after 15 minutes; stock is reserved only at confirmation.',
+    'Ofertele expiră după 15 minute. Materialele nu sunt rezervate până la confirmarea coșului.': 'Quotes expire after 15 minutes. Materials are not reserved until checkout is confirmed.',
+    'Rezultat incert. Reîncearcă aceeași comandă, fără modificarea coșului.': 'Outcome uncertain. Retry the same order without changing the cart.',
+    'Confirmă comanda de test': 'Confirm test order', 'Reîncearcă aceeași comandă': 'Retry the same order', 'Comanda de test': 'Test order',
+    'Simulare locală – nu se solicită date de card și nu se transferă bani.': 'Local simulation – no card details or money transfers.',
+    'Pregătește intenția NETOPIA demo': 'Prepare demo NETOPIA intent', 'Intenție NETOPIA demo': 'Demo NETOPIA intent', 'Transfer bancar demo': 'Demo bank transfer', 'Actualizează statusul': 'Refresh status',
+    'Livrare DEMO': 'DEMO delivery', 'Estimare separată de comanda și plata produselor. Fără AWB real.': 'Estimate separate from the product order and payment. No real waybill.',
+    'Metodă': 'Method', 'Ridicare personală': 'Collection in person', 'Curier demonstrativ': 'Demo courier', 'Țară': 'Country', 'România': 'Romania', 'Cod poștal': 'Postal code',
+    'Selectează livrarea demo': 'Select demo delivery', 'Confirmă consultarea estimării': 'Acknowledge the estimate', 'Actualizează livrarea': 'Refresh delivery',
+    'Documente de facturare DEMO': 'DEMO billing documents', 'Numai date fictive. Nu sunt documente fiscale.': 'Fictional data only. Not fiscal documents.',
+    'Nume / companie': 'Name / company', 'CUI': 'Romanian tax ID', 'Plătitor TVA': 'VAT registered', 'Adresă': 'Address', 'Localitate': 'City', 'Județ': 'County', 'Proformă demo': 'Demo pro forma', 'Factură demo': 'Demo invoice', 'Actualizează documentele': 'Refresh documents',
+    'Anulează și eliberează stocul': 'Cancel and release stock', 'PrintIdoo · by Kobol Design · Mediu demonstrativ': 'PrintIdoo · by Kobol Design · Demo environment',
+    'Configurează și calculează': 'Configure and calculate', 'Configurează · fără preț automat': 'Configure · no automated price', 'Niciun produs găsit.': 'No products found.', 'configurare': 'configuration',
+    'Cantitate nouă': 'New quantity', 'Recalculează oferta': 'Recalculate quote', 'Elimină': 'Remove', 'Creează macheta la aceste dimensiuni': 'Create artwork at these dimensions',
+    'Grafică – import local prin operator. Încărcare publică indisponibilă.': 'Artwork – local import by an operator. Public upload unavailable.',
+    'Grafică – import local prin operator; încărcare publică indisponibilă.': 'Artwork – local import by an operator; public upload unavailable.',
+    'Verifică fișierele disponibile': 'Check available files', 'Asociază': 'Attach', 'Niciun fișier compatibil disponibil.': 'No compatible files available.',
+    'Aprobat vizual': 'Visually approved', 'Neaprobat': 'Not approved', 'Pagina': 'Page', 'Previzualizare grafică': 'Artwork preview',
+    'Aprob vizual toate paginile acestei versiuni': 'I visually approve all pages of this version', 'Coșul este gol.': 'Your cart is empty.', 'pagini': 'pages', 'buc.': 'pcs',
+    'Descarcă JSON demo': 'Download demo JSON', 'NEFISCAL': 'NON-FISCAL', 'PROFORMA': 'PRO FORMA', 'INVOICE': 'INVOICE', 'CREDIT_NOTE': 'CREDIT NOTE',
+    'masă estimată hârtie': 'estimated paper mass', '(nu greutatea coletului)': '(not parcel weight)', 'estimare separată': 'separate estimate', 'zile orientative': 'estimated days',
+    'DEMO_RESERVED': 'Reserved (demo)', 'DEMO_COMPLETED': 'Completed (demo)', 'DEMO_CANCELLED': 'Cancelled (demo)',
+    'PREPARED_NOT_DISPATCHED': 'Prepared, not sent', 'NOT_PREPARED': 'Not prepared', 'SIMULATED_SUCCEEDED': 'Simulated success', 'SIMULATED_FAILED': 'Simulated failure', 'SIMULATED_REFUNDED': 'Simulated refund', 'SIMULATED_PENDING': 'Simulation pending',
+    'PICKUP_SELECTED': 'Collection selected', 'MEASUREMENTS_REQUIRED': 'Parcel measurements required', 'QUOTED': 'Estimate available', 'ESTIMATE_ACKNOWLEDGED': 'Estimate acknowledged', 'PICKUP_READY': 'Ready for collection', 'ACKNOWLEDGED': 'Simulated dispatch acknowledged', 'TEST_PICKED_UP': 'Collected by courier (test)', 'TEST_IN_TRANSIT': 'In transit (test)', 'TEST_OUT_FOR_DELIVERY': 'Out for delivery (test)', 'TEST_DELIVERED': 'Delivered (test)', 'TEST_EXCEPTION': 'Delivery exception (test)', 'TEST_COLLECTED': 'Collected (test)',
+    'Construcție': 'Construction', 'Lățime deschis (mm)': 'Open width (mm)', 'Lățime finit (mm)': 'Finished width (mm)', 'Lățime închis/finit (mm)': 'Closed/finished width (mm)', 'Înălțime deschis (mm)': 'Open height (mm)', 'Înălțime finit (mm)': 'Finished height (mm)', 'Înălțime închis/finit (mm)': 'Closed/finished height (mm)',
+    'Cantitate': 'Quantity', 'Material': 'Material', 'Gramaj (g/m²) – propus': 'Proposed paper weight (gsm)', 'Imprimare': 'Printing', 'Fețe imprimate': 'Printed sides', 'Față': 'Front only', 'Față-verso': 'Double-sided', 'Producție urgentă': 'Urgent production',
+    'Tip fălțuire – panouri egale': 'Fold type – equal panels', 'Total pagini inclusiv copertă': 'Total pages including cover', 'Număr de file (nu pagini)': 'Number of leaves (not pages)', 'Margine de legare': 'Binding edge', 'Copertă': 'Cover', 'Material copertă': 'Cover material', 'Gramaj copertă (g/m²)': 'Cover weight (gsm)', 'Lățime desfășurată (mm)': 'Unfolded width (mm)', 'Înălțime desfășurată (mm)': 'Unfolded height (mm)', 'Asamblare': 'Assembly', 'Plastifiere copertă': 'Cover lamination', 'Plastifiere': 'Lamination', 'Fără plastifiere': 'No lamination', 'Fețe plastifiate': 'Laminated sides', 'O față': 'One side', 'Ambele fețe': 'Both sides',
+    'Microperforare – distanță de la muchia stângă (mm)': 'Microperforation – distance from left edge (mm)', 'Rază colțuri (toate 4, mm)': 'Corner radius (all four, mm)',
+    'Plan': 'Flat', 'Fălțuit': 'Folded', 'Capsat la mijloc': 'Saddle stitched', 'Wire-O': 'Wire-O', 'Asamblat': 'Assembled', 'Offset': 'Uncoated offset paper', 'Cretată mată': 'Matte coated paper', 'Cretată lucioasă': 'Gloss coated paper', 'Carton necretat': 'Uncoated card', 'Carton texturat': 'Textured card', 'Reciclat': 'Recycled', 'Alt material – verificare operator': 'Other material – operator review', 'Carton demonstrativ SRA3': 'Demo SRA3 card', 'Hârtie demonstrativă SRA3': 'Demo SRA3 paper', 'Color': 'Colour', 'Alb-negru': 'Black and white', 'Bifold': 'Bi-fold', 'Trifold': 'Tri-fold', 'Z': 'Z-fold', 'Stânga': 'Left', 'Sus': 'Top', 'Același material': 'Same material', 'Material separat': 'Separate material', 'Bandă adezivă': 'Adhesive tape', 'Lipire': 'Gluing',
+    'Tăiere la ghilotină': 'Guillotine cutting', 'Biguire': 'Creasing', 'Fălțuire': 'Folding', 'Plastifiere mată': 'Matte lamination', 'Plastifiere lucioasă': 'Gloss lamination', 'Plastifiere soft-touch': 'Soft-touch lamination', 'Capsare simplă': 'Simple stapling', 'Capsare tip broșură': 'Saddle stitching', 'Legare Wire-O': 'Wire-O binding', 'Microperforare': 'Microperforation', 'Rotunjire colțuri': 'Rounded corners', 'Aplicare bandă adezivă': 'Adhesive tape application', 'Asamblare și lipire': 'Assembly and gluing',
+    'valoare invalidă': 'invalid value', 'opțiune invalidă': 'invalid option',
+    'Pentru panouri egale, lățimea deschisă trebuie să fie divizibilă cu numărul de panouri (mm întregi).': 'For equal panels, the open width must be divisible by the number of panels (whole millimetres).', 'Desfășurata trebuie să cuprindă dimensiunile finite; geometria necesită validare.': 'The unfolded blank must contain the finished dimensions; geometry requires review.', 'Microperforarea trebuie să fie în interiorul produsului.': 'Microperforation must be within the product.', 'Raza depășește jumătate din latura minimă.': 'The radius exceeds half the shortest side.',
+    'Operațiunea nu a reușit.': 'The operation failed.', 'Plată demo:': 'Demo payment:', 'Nu se transferă bani.': 'No money is transferred.',
+    'Traducere indisponibilă': 'Translation unavailable',
+    "PrintIdoo – editor local": "PrintIdoo – local editor",
+    "PrintIdoo": "PrintIdoo",
+    "/ Editor grafic local": "/ Local design editor",
+    "Personalizează grafica": "Customize your artwork",
+    "Prototip local pentru produse plane. Imaginile sunt stocate în proiectul JSON, fără încărcare pe server. Nu transmite comenzi. Exportul PDF candidat este disponibil prin instrumentul local pentru operator (editor_export.py), nu direct din browser.": "Local prototype for flat products. Images are stored in the JSON project, without uploading to the server. No orders are submitted. Candidate PDF export is available through the local operator tool (editor_export.py), not directly from the browser.",
+    "Lățime mm": "Width mm",
+    "Înălțime mm": "Height mm",
+    "Fețe": "Sides",
+    "Verso": "Back",
+    "Document nou (șterge schița)": "New document (clears draft)",
+    "Biblioteca de șabloane": "Template library",
+    "Numai șabloanele compatibile cu dimensiunea documentului curent. Aplicarea afectează doar fața selectată.": "Only templates compatible with the current document dimensions. Applying a template affects only the selected side.",
+    "Produs": "Product",
+    "Industrie": "Industry",
+    "Stil": "Style",
+    "Fundal": "Background",
+    "Șablon simplu": "Simple template",
+    "Roșu: tăiere. Verde punctat: siguranță. Suprafața exterioară: bleed 3 mm. Textul este verificat geometric, nu tipografic.": "Red: trim. Dashed green: safe area. Outer area: 3 mm bleed. Text is checked geometrically, not typographically.",
+    "Elemente": "Elements",
+    "Adaugă text": "Add text",
+    "Adaugă dreptunghi": "Add rectangle",
+    "Imagine / logo PNG sau JPEG": "PNG or JPEG image / logo",
+    "Element": "Element",
+    "X mm": "X mm",
+    "Y mm": "Y mm",
+    "Culoare": "Colour",
+    "Text": "Text",
+    "Font mm": "Font size mm",
+    "Rotație (°)": "Rotation (°)",
+    "Familie font": "Font family",
+    "Sans-serif": "Sans-serif",
+    "Serif": "Serif",
+    "Monospace": "Monospace",
+    "Aplică": "Apply",
+    "Șterge element": "Delete element",
+    "Strat înainte": "Move layer forward",
+    "Strat înapoi": "Move layer backward",
+    "În prim-plan": "Bring to front",
+    "În fundal": "Send to back",
+    "Aliniază la zona sigură": "Align to safe area",
+    "Centru orizontal": "Horizontal centre",
+    "Dreapta": "Right",
+    "Centru vertical": "Vertical centre",
+    "Jos": "Bottom",
+    "Aliniază": "Align",
+    "Descarcă proiect JSON": "Download JSON project",
+    "Import proiect JSON": "Import JSON project",
+    "Proiect actualizat local.": "Project updated locally.",
+    "Modificare respinsă:": "Change rejected:",
+    "Import respins:": "Import rejected:",
+    "Dimensiuni preluate din configurația produsului. Macheta nu este încă asociată unei oferte aprobate.": "Dimensions taken from the product configuration. The design is not yet attached to an approved quote.",
+    "Dimensiuni incompatibile cu editorul; proiect standard.": "Dimensions incompatible with the editor; standard project loaded.",
+    "Imagine": "Image",
+    "Dreptunghi": "Rectangle",
+    "Rezoluție efectivă:": "Effective resolution:",
+    "sub pragul de 150 DPI": "below the 150 DPI threshold",
+    "sub recomandarea de 300 DPI": "below the recommended 300 DPI",
+    "minimum 300 DPI": "at least 300 DPI",
+    "Estimare, nu aprobare de producție.": "Estimate, not production approval.",
+    "Înlocuiești proiectul curent?": "Replace the current project?",
+    "Textul tău": "Your text",
+    "Înlocuiești grafica și fundalul feței curente? Cealaltă față rămâne neschimbată.": "Replace the artwork and background on the current side? The other side will remain unchanged.",
+    "Nu există șabloane pentru": "No templates for",
+    "și filtrele selectate. Alege alt format sau creează o machetă liberă.": "and the selected filters. Choose another format or create a blank design.",
+    "Cărți de vizită": "Business cards",
+    "Flyere": "Flyers",
+    "Afișe": "Posters",
+    "Invitații și felicitări": "Invitations and greeting cards",
+    "Vouchere": "Vouchers",
+    "Meniuri plane": "Flat menus",
+    "Papetărie": "Stationery",
+    "Calendare – copertă": "Calendars – cover",
+    "Servicii": "Services",
+    "Creativ": "Creative",
+    "Retail": "Retail",
+    "HoReCa": "Hospitality",
+    "Evenimente": "Events",
+    "Modern": "Modern",
+    "Premium": "Premium",
+    "Vibrant": "Vibrant",
+    "Minimalist": "Minimalist",
+    "Galerie": "Gallery",
+    "Anul în culori": "Year in colour",
+    "An nou": "New year",
+    "NUMELE TĂU": "YOUR NAME",
+    "Funcție / companie": "Role / company",
+    "STUDIO CREATIV": "CREATIVE STUDIO",
+    "Numele tău": "Your name",
+    "OFERTĂ SPECIALĂ": "SPECIAL OFFER",
+    "Descoperă colecția": "Discover the collection",
+    "PROASPĂT": "FRESH",
+    "Gusturi de sezon": "Seasonal flavours",
+    "Te așteptăm!": "See you soon!",
+    "EVENIMENT": "EVENT",
+    "Muzică • artă • energie": "Music • art • energy",
+    "Data / locația": "Date / venue",
+    "EXPOZIȚIE": "EXHIBITION",
+    "O perspectivă nouă": "A new perspective",
+    "EȘTI INVITAT": "YOU ARE INVITED",
+    "Să celebrăm împreună": "Let us celebrate together",
+    "PETRECERE!": "PARTY!",
+    "Te așteptăm cu drag": "We look forward to seeing you",
+    "CARD CADOU": "GIFT CARD",
+    "Valoare: ___ lei": "Value: ___ RON",
+    "Cod: __________": "Code: __________",
+    "VOUCHER": "VOUCHER",
+    "Un cadou special": "A special gift",
+    "MENIU": "MENU",
+    "Preparatul zilei": "Dish of the day",
+    "Preț: ___ lei": "Price: ___ RON",
+    "Specialități": "Specialities",
+    "COMPANIA TA": "YOUR COMPANY",
+    "Adresă / telefon": "Address / phone",
+    "CALENDAR": "CALENDAR",
+    "Anul: ____": "Year: ____",
+    "Colecția ta": "Your collection",
+    "Compania ta": "Your company",
+    "BLOCK": "Blocked",
+    "SCREENING_PASS": "Screening passed",
+    "AWAITING_APPROVAL": "Awaiting approval",
+    "CLIENT_APPROVED": "Customer approved",
+    "ATTACHED": "Attached",
+    "WARNING": "Warning",
+    "WARN": "Warning",
+    "ERROR": "Error",
+    "INFO": "Information",
+    "PASS": "Passed",
+    "MISSING": "Missing",
+    "EXPIRED": "Expired",
+    "CANCELLED": "Cancelled",
+    "PLANNED": "Planned",
+    "SIMULATED": "Simulated",
+    "ORDERED": "Ordered",
+    'RO': 'RO', 'EN': 'EN', 'Limbă / Language': 'Limbă / Language'
+});
+// Missing copy is visible as a coverage gap, not silently counted as translated.
+function translate(text, locale) { return locale === 'en' && Object.hasOwn(copyEn, text) ? copyEn[text] : text; }
+function missingCopy(required) { return [...new Set(required)].filter(k => !Object.hasOwn(copyEn, k) || !copyEn[k].trim()); }
+function localizedIssue(text, locale) { const i = text.lastIndexOf(': '); if (i < 0)
+    return translate(text, locale); return translate(text.slice(0, i), locale) + ': ' + translate(text.slice(i + 2), locale); }
+function localizedName(row, locale) { return locale === 'en' ? (row.nameEn?.trim() || row.nameRo) : row.nameRo; }
+function missingProductNames(rows) { return rows.filter(r => !r.nameEn?.trim()).map(r => r.id); }
+function formatMoney(bani, locale = DEFAULT_LOCALE) { return new Intl.NumberFormat(locale === 'en' ? 'en-GB' : 'ro-RO', { style: 'currency', currency: 'RON' }).format(bani / 100); }
+// The editor route is separate from the storefront and retains its query parameters.
+const editorLocaleForPath = (path) => path === '/en/editor' ? 'en' : 'ro';
+const editorLocalePath = (locale) => locale === 'en' ? '/en/editor' : '/editor';
+function captureStaticCopy(root) {
+    const nodes = [], attrs = [];
+    const walker = root.ownerDocument.createTreeWalker(root, 4);
+    while (walker.nextNode()) {
+        const node = walker.currentNode, raw = node.nodeValue || '';
+        if (raw.trim() && node.parentElement?.closest('script,style') === null)
+            nodes.push([node, raw]);
+    }
+    for (const el of root.querySelectorAll('[placeholder],[aria-label],[alt]'))
+        for (const attr of ['placeholder', 'aria-label', 'alt'])
+            if (el.hasAttribute(attr))
+                attrs.push([el, attr, el.getAttribute(attr)]);
+    return (locale) => { root.lang = locale; for (const [node, raw] of nodes)
+        node.nodeValue = raw.replace(raw.trim(), () => translate(raw.trim(), locale)); for (const [el, attr, raw] of attrs)
+        el.setAttribute(attr, translate(raw, locale)); };
+}
+const errorCopy = Object.freeze({
+    "INVALID_CREDENTIALS": [
+        "E-mail sau parolă incorectă.",
+        "Incorrect email or password."
+    ],
+    "UNAUTHORIZED": [
+        "Sesiunea a expirat. Autentifică-te din nou.",
+        "Your session has expired. Sign in again."
+    ],
+    "FORBIDDEN": [
+        "Acces nepermis.",
+        "Access denied."
+    ],
+    "CUSTOMER_ONLY": [
+        "Este necesar un cont de client.",
+        "A customer account is required."
+    ],
+    "TRY_LATER": [
+        "Încearcă din nou mai târziu.",
+        "Try again later."
+    ],
+    "BUSY": [
+        "O operațiune este deja în curs.",
+        "An operation is already in progress."
+    ],
+    "INVALID_CONFIGURATION": [
+        "Verifică opțiunile produsului.",
+        "Check the product options."
+    ],
+    "QUOTE_REQUIRED": [
+        "Calculează mai întâi o ofertă.",
+        "Calculate a quote first."
+    ],
+    "QUOTE_EXPIRED": [
+        "Oferta a expirat. Recalculează prețul.",
+        "The quote expired. Recalculate the price."
+    ],
+    "QUOTE_NOT_FOUND": [
+        "Oferta nu este disponibilă.",
+        "The quote is unavailable."
+    ],
+    "DUPLICATE_QUOTE": [
+        "Oferta este deja în coș.",
+        "The quote is already in the cart."
+    ],
+    "CART_NOT_READY": [
+        "Verifică ofertele și coșul înainte de confirmare.",
+        "Check the quotes and cart before confirmation."
+    ],
+    "CART_ADD_UNAVAILABLE": [
+        "Produsul nu poate fi adăugat acum.",
+        "The product cannot be added now."
+    ],
+    "CART_LINE_REQUIRED": [
+        "Poziția din coș nu este disponibilă.",
+        "The cart item is unavailable."
+    ],
+    "INSUFFICIENT_STOCK": [
+        "Stoc insuficient. Recalculează oferta.",
+        "Insufficient stock. Recalculate the quote."
+    ],
+    "TECHNOLOGY_CHANGED": [
+        "Configurația tehnologică s-a schimbat. Recalculează oferta.",
+        "The production configuration changed. Recalculate the quote."
+    ],
+    "ARTWORK_APPROVAL_REQUIRED": [
+        "Aprobă grafica înainte de confirmare.",
+        "Approve the artwork before confirmation."
+    ],
+    "ARTWORK_REQUIRED": [
+        "Asociază mai întâi grafica.",
+        "Attach the artwork first."
+    ],
+    "ARTWORK_BLOCKED": [
+        "Grafica necesită remediere.",
+        "The artwork requires correction."
+    ],
+    "ARTWORK_VERSION_CHANGED": [
+        "Versiunea graficii s-a schimbat. Reîncarcă previzualizarea.",
+        "The artwork version changed. Reload the preview."
+    ],
+    "INVALID_BILLING": [
+        "Verifică datele de facturare.",
+        "Check the billing details."
+    ],
+    "INVALID_CUI": [
+        "CUI invalid.",
+        "Invalid Romanian tax ID."
+    ],
+    "BILLING_REQUIRES_DEMO_PAYMENT": [
+        "Confirmă mai întâi plata demonstrativă.",
+        "Confirm the demo payment first."
+    ],
+    "INVOICE_EXISTS": [
+        "Factura demonstrativă există deja.",
+        "The demo invoice already exists."
+    ],
+    "INVALID_SHIPPING_DESTINATION": [
+        "Livrarea este disponibilă numai în România. Verifică și codul poștal.",
+        "Delivery is available only in Romania. Check the postal code too."
+    ],
+    "SHIPPING_NOT_READY": [
+        "Expedierea nu este încă pregătită.",
+        "The shipment is not ready yet."
+    ],
+    "PAYMENT_STATE_CHANGED": [
+        "Statusul plății s-a schimbat. Actualizează comanda.",
+        "Payment status changed. Refresh the order."
+    ],
+    "RETRY_SAME_BILLING_REQUEST": [
+        "Reîncearcă aceeași cerere de facturare, fără modificări.",
+        "Retry the same billing request without changes."
+    ],
+    "RETRY_SAME_PAYMENT_METHOD": [
+        "Reîncearcă aceeași metodă de plată.",
+        "Retry the same payment method."
+    ],
+    "RETRY_SAME_SHIPPING_REQUEST": [
+        "Reîncearcă aceeași cerere de livrare, fără modificări.",
+        "Retry the same delivery request without changes."
+    ],
+    "INVALID_IMAGE": [
+        "Imagine invalidă sau prea mare. Folosește PNG/JPEG.",
+        "Invalid or oversized image. Use PNG/JPEG."
+    ],
+    "IMAGE_DIMENSIONS": [
+        "Dimensiunile imaginii depășesc limitele.",
+        "Image dimensions exceed the limits."
+    ],
+    "IMAGE_ASPECT": [
+        "Păstrează proporțiile imaginii.",
+        "Keep the image aspect ratio."
+    ],
+    "DOCUMENT_LIMIT": [
+        "Proiectul depășește limita de dimensiune.",
+        "The project exceeds the size limit."
+    ],
+    "ELEMENT_LIMIT": [
+        "Prea multe elemente grafice.",
+        "Too many graphic elements."
+    ],
+    "OUTSIDE_BLEED": [
+        "Elementul depășește zona de bleed.",
+        "The element extends beyond the bleed area."
+    ],
+    "TEXT_OUTSIDE_SAFE": [
+        "Textul depășește zona de siguranță.",
+        "Text extends beyond the safe area."
+    ],
+    "INVALID_RECT": [
+        "Verifică dimensiunile elementului.",
+        "Check the element dimensions."
+    ],
+    "INVALID_NUMBER": [
+        "Verifică valorile numerice.",
+        "Check the numerical values."
+    ],
+    "INVALID_FONT": [
+        "Font invalid.",
+        "Invalid font."
+    ],
+    "INVALID_TEXT": [
+        "Text invalid sau prea lung.",
+        "Invalid or excessively long text."
+    ],
+    "SIDE_NOT_EMPTY": [
+        "Fața conține deja elemente.",
+        "This side already contains elements."
+    ],
+    "SIDE_DISABLED": [
+        "Această față nu este disponibilă.",
+        "This side is unavailable."
+    ],
+    "BACK_DISABLED": [
+        "Versoul nu este disponibil.",
+        "The back side is unavailable."
+    ],
+    "TEMPLATE_FORMAT_MISMATCH": [
+        "Șablonul nu este compatibil cu dimensiunile.",
+        "The template does not match the dimensions."
+    ],
+    "TEMPLATE_SAFE_AREA": [
+        "Zona sigură este prea mică pentru șablon.",
+        "The safe area is too small for the template."
+    ],
+    "UNKNOWN_TEMPLATE": [
+        "Șablon indisponibil.",
+        "Template unavailable."
+    ],
+    "INVALID_VERSION_OR_SIDES": [
+        "Versiunea sau numărul de fețe este invalid.",
+        "Invalid version or number of sides."
+    ],
+    "UNKNOWN_FIELD": [
+        "Proiectul conține câmpuri neacceptate.",
+        "The project contains unsupported fields."
+    ]
+});
+function localizedError(value, locale) { const key = value instanceof Error ? value.message : typeof value === 'string' ? value : ''; return Object.hasOwn(errorCopy, key) ? errorCopy[key][locale === 'en' ? 1 : 0] : translate('Operațiunea nu a reușit.', locale); }
+// Display-only status projection. Stored/API values remain stable across locales.
+const statusRo = Object.freeze({
+    DEMO_RESERVED: 'Rezervată (demo)', DEMO_COMPLETED: 'Finalizată (demo)', DEMO_CANCELLED: 'Anulată (demo)',
+    PREPARED_NOT_DISPATCHED: 'Pregătită, netransmisă', NOT_PREPARED: 'Nepregătită', SIMULATED_SUCCEEDED: 'Succes simulat', SIMULATED_FAILED: 'Eșec simulat', SIMULATED_REFUNDED: 'Restituire simulată', SIMULATED_PENDING: 'Simulare în așteptare',
+    PICKUP_SELECTED: 'Ridicare selectată', MEASUREMENTS_REQUIRED: 'Dimensiuni colet necesare', QUOTED: 'Estimare disponibilă', ESTIMATE_ACKNOWLEDGED: 'Estimare consultată', PICKUP_READY: 'Pregătită pentru ridicare', ACKNOWLEDGED: 'Expediere simulată confirmată', TEST_PICKED_UP: 'Preluată de curier (test)', TEST_IN_TRANSIT: 'În tranzit (test)', TEST_OUT_FOR_DELIVERY: 'În curs de livrare (test)', TEST_DELIVERED: 'Livrată (test)', TEST_EXCEPTION: 'Incident de livrare (test)', TEST_COLLECTED: 'Ridicată (test)',
+    PROFORMA: 'Proformă', INVOICE: 'Factură', CREDIT_NOTE: 'Storno', BLOCK: 'Blocată', SCREENING_PASS: 'Verificare trecută', AWAITING_APPROVAL: 'Așteaptă aprobarea', CLIENT_APPROVED: 'Aprobată de client', ATTACHED: 'Asociată', WARNING: 'Avertisment', WARN: 'Avertisment', ERROR: 'Eroare', INFO: 'Informare', PASS: 'Verificare trecută', MISSING: 'Lipsește', EXPIRED: 'Expirată', CANCELLED: 'Anulată', PLANNED: 'Planificată', SIMULATED: 'Simulată', ORDERED: 'Comandată'
+});
+function localizedStatus(code, locale) { return locale === 'ro' && Object.hasOwn(statusRo, code) ? statusRo[code] : translate(code, locale); }
+
+return {LOCALES,DEFAULT_LOCALE,MARKET,isLocale,localeForPath,localePath,copyEn,translate,missingCopy,localizedIssue,localizedName,missingProductNames,formatMoney,editorLocaleForPath,editorLocalePath,captureStaticCopy,localizedError,localizedStatus};})();
+const Client=(()=>{const {formatMoney,localizedName}=I18N;
+class ApiError extends Error {
+    status;
+    code;
+    constructor(status, code) {
+        super(code);
+        this.status = status;
+        this.code = code;
+    }
+}
+const money = formatMoney;
+const initialConfig = () => ({ productId: 'business-card', widthMm: 90, heightMm: 50, quantity: 500, sides: 2, urgent: false });
+function filterProducts(c, category, search, locale = 'ro') { const normalize = (v) => v.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase(locale); const s = normalize(search.trim()); return c.products.filter(p => (!category || p.categoryId === category) && normalize(localizedName(p, locale)).includes(s)); }
+function requestedProduct(c, search) { if (search.length > 512)
+    return null; const params = new URLSearchParams(search); const ids = params.getAll('product'); if (ids.length !== 1 || !/^[a-z0-9-]{1,80}$/.test(ids[0]))
+    return null; return c.products.find(p => p.id === ids[0]) ?? null; }
+const extendedProfiles = { flyer: 'flat', poster: 'flat', leaflet: 'folded', brochure: 'saddle', catalog: 'saddle' };
+function validConfig(c) { const card = c.productId === 'business-card', profile = Object.hasOwn(extendedProfiles, c.productId) ? extendedProfiles[c.productId] : null; if (!card && !profile)
+    return false; if (![[c.widthMm, card ? 35 : 30, card ? 100 : 420], [c.heightMm, 30, card ? 70 : 420], [c.quantity, 1, 10000], [c.sides, 1, 2]].every(([n, min, max]) => Number.isSafeInteger(n) && n >= min && n <= max) || typeof c.urgent !== 'boolean')
+    return false; if (card)
+    return Object.keys(c).length === 6; if (c.material !== 'DEMO-PAPER-SRA3' || c.profile !== profile)
+    return false; if (profile === 'folded')
+    return ['Bifold', 'Trifold', 'Z'].includes(c.foldType || '') && c.widthMm % (c.foldType === 'Bifold' ? 2 : 3) === 0 && Object.keys(c).length === 9; if (profile === 'saddle')
+    return c.sides === 2 && Number.isSafeInteger(c.pageCount) && c.pageCount >= 4 && c.pageCount <= 40 && c.pageCount % 4 === 0 && Object.keys(c).length === 9; return Object.keys(c).length === 8; }
+class Store {
+    request;
+    now;
+    shipping = null;
+    shippingAttempt = null;
+    billingAttempt = null;
+    customerType = null;
+    documents = [];
+    documentOrderId = '';
+    token = '';
+    generation = 0;
+    operation = false;
+    paymentAttempt = null;
+    catalog = { categories: [], products: [] };
+    config = initialConfig();
+    quote = null;
+    order = null;
+    signedIn = false;
+    cart = [];
+    checkoutPending = false;
+    artwork = {};
+    previews = {};
+    constructor(request = fetch, now = Date.now) {
+        this.request = request;
+        this.now = now;
+    }
+    async call(path, body) { const r = await this.request('/api/v1' + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(this.token ? { Authorization: 'Bearer ' + this.token } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }), cache: 'no-store' }); const d = await r.json(); if (!r.ok) {
+        if (r.status === 401 && path !== '/auth/login')
+            this.clear();
+        throw new ApiError(r.status, d.error || 'REQUEST_FAILED');
+    } return d; }
+    clear() { this.generation++; this.shipping = null; this.shippingAttempt = null; this.billingAttempt = null; this.customerType = null; this.documents = []; this.documentOrderId = ''; this.paymentAttempt = null; this.token = ''; this.signedIn = false; this.quote = null; this.order = null; this.cart = []; this.checkoutPending = false; this.artwork = {}; this.previews = {}; this.catalog = { categories: [], products: [] }; }
+    async exclusive(fn) { if (this.operation)
+        throw Error('BUSY'); this.operation = true; try {
+        return await fn();
+    }
+    finally {
+        this.operation = false;
+    } }
+    async login(email, password) { return this.exclusive(async () => { this.clear(); const r = await this.call('/auth/login', { email, password }); if (r.account.role !== 'CUSTOMER')
+        throw Error('CUSTOMER_ONLY'); this.customerType = r.account.customerType ?? null; this.token = r.token; try {
+        this.catalog = await this.call('/catalog');
+        this.signedIn = true;
+    }
+    catch (e) {
+        this.clear();
+        throw e;
+    } }); }
+    async logout() { return this.exclusive(async () => { try {
+        if (this.token)
+            await this.call('/auth/logout', {});
+    }
+    finally {
+        this.clear();
+    } }); }
+    update(c) { this.generation++; this.config = { ...c }; this.quote = null; }
+    async calculate() { return this.exclusive(async () => { if (!this.signedIn || !validConfig(this.config) || this.order?.status === 'DEMO_RESERVED')
+        throw Error('INVALID_CONFIGURATION'); const version = this.generation; this.quote = null; const q = await this.call('/quotes', this.config); if (version === this.generation)
+        this.quote = q; return q; }); }
+    canOrder() { return !this.checkoutPending && this.signedIn && !!this.quote && this.quote.expiresAt > this.now() && this.order?.status !== 'DEMO_RESERVED'; }
+    async place() { return this.exclusive(async () => { if (!this.canOrder())
+        throw Error('QUOTE_REQUIRED'); this.order = await this.call('/orders', { quoteId: this.quote.id }); this.quote = null; return this.order; }); }
+    addToCart() { if (this.operation || this.checkoutPending || !this.canOrder() || this.cart.length >= 20)
+        throw Error('CART_ADD_UNAVAILABLE'); const q = this.quote; if (this.cart.some(x => x.id === q.id))
+        throw Error('DUPLICATE_QUOTE'); this.cart = [...this.cart, structuredClone(q)]; this.quote = null; }
+    removeFromCart(id) { if (this.operation || this.checkoutPending)
+        throw Error('BUSY'); this.cart = this.cart.filter(x => x.id !== id); delete this.artwork[id]; delete this.previews[id]; }
+    get cartTotal() { return this.cart.reduce((a, q) => a + q.grossBani, 0); }
+    canCheckout() { return this.signedIn && this.cart.length > 0 && (this.checkoutPending || this.cart.every(q => q.expiresAt > this.now())) && this.order?.status !== 'DEMO_RESERVED'; }
+    async refreshCartLine(id, quantity) { return this.exclusive(async () => { const line = this.cart.find(q => q.id === id); if (this.checkoutPending || !this.signedIn || !line || this.order?.status === 'DEMO_RESERVED')
+        throw Error('CART_LINE_REQUIRED'); const c = { ...line.configuration, quantity }; if (!validConfig(c))
+        throw Error('INVALID_CONFIGURATION'); const q = await this.call('/quotes', c); this.cart = this.cart.map(x => x.id === id ? q : x); delete this.artwork[id]; delete this.previews[id]; return q; }); }
+    async checkout() { return this.exclusive(async () => { if (!this.canCheckout())
+        throw Error('CART_NOT_READY'); this.checkoutPending = true; try {
+        this.order = await this.call('/cart/checkout', { quoteIds: this.cart.map(q => q.id) });
+        this.cart = [];
+        this.artwork = {};
+        this.previews = {};
+        this.quote = null;
+        this.checkoutPending = false;
+        return this.order;
+    }
+    catch (e) {
+        if (e instanceof ApiError && e.status >= 400 && e.status < 500)
+            this.checkoutPending = false;
+        throw e;
+    } }); }
+    artPath(id) { if (!this.signedIn || !this.cart.some(q => q.id === id) || this.checkoutPending)
+        throw Error('CART_LINE_REQUIRED'); return '/quotes/' + encodeURIComponent(id) + '/artwork'; }
+    async loadArtwork(id) { return this.exclusive(async () => { this.artwork[id] = await this.call(this.artPath(id)); return this.artwork[id]; }); }
+    async attachArtwork(id, artworkId) { return this.exclusive(async () => { const p = this.artPath(id); delete this.previews[id]; await this.call(p + '/attach', { artworkId }); this.artwork[id] = await this.call(p); }); }
+    async previewArtwork(id, page) { return this.exclusive(async () => { const p = this.artPath(id), v = this.artwork[id]?.attached?.version; if (!v)
+        throw Error('ARTWORK_REQUIRED'); delete this.previews[id]; this.previews[id] = await this.call(p + '/preview', { version: v, page }); }); }
+    async approveArtwork(id) { return this.exclusive(async () => { const p = this.artPath(id), a = this.artwork[id]?.attached; if (!a?.version)
+        throw Error('ARTWORK_REQUIRED'); await this.call(p + '/approve', { version: a.version, candidateSha256: a.candidateSha256 }); this.artwork[id] = await this.call(p); }); }
+    get billingDocuments() { return this.documentOrderId === this.order?.id ? this.documents : []; }
+    billingPath() { if (!this.order?.billingDemoEnabled)
+        throw Error('BILLING_DEMO_DISABLED'); return '/orders/' + encodeURIComponent(this.order.id) + '/billing'; }
+    async loadBilling() { return this.exclusive(async () => { const p = this.billingPath(), id = this.order.id; const result = await this.call(p); this.documents = result.documents; this.documentOrderId = id; return result.documents; }); }
+    async createBilling(kind, billing) { return this.exclusive(async () => { const p = this.billingPath(), id = this.order.id, fingerprint = JSON.stringify(Object.entries(billing).sort(([a], [b]) => a.localeCompare(b))); if (!this.billingAttempt || this.billingAttempt.orderId !== id)
+        this.billingAttempt = { orderId: id, kind, fingerprint, requestKey: crypto.randomUUID() }; const attempt = this.billingAttempt; if (attempt.kind !== kind || attempt.fingerprint !== fingerprint)
+        throw Error('RETRY_SAME_BILLING_REQUEST'); try {
+        const doc = await this.call(p, { requestKey: attempt.requestKey, kind, billing });
+        const result = await this.call(p);
+        this.documents = result.documents;
+        this.documentOrderId = id;
+        this.billingAttempt = null;
+        return doc;
+    }
+    catch (e) {
+        if (e instanceof ApiError && e.status >= 400 && e.status < 500)
+            this.billingAttempt = null;
+        throw e;
+    } }); }
+    get shippingRecord() { return this.shipping?.orderId === this.order?.id ? this.shipping : null; }
+    shippingPath() { if (!this.order?.shippingDemoEnabled)
+        throw Error('SHIPPING_DEMO_DISABLED'); return '/orders/' + encodeURIComponent(this.order.id) + '/shipping'; }
+    async loadShipping() { return this.exclusive(async () => { const r = await this.call(this.shippingPath()); this.shipping = r.shipping; this.shippingAttempt = null; return r.shipping; }); }
+    async shippingAction(action, body) { return this.exclusive(async () => { const p = this.shippingPath() + (action === 'accept' ? '/accept' : ''), fingerprint = JSON.stringify([p, body]); if (!this.shippingAttempt)
+        this.shippingAttempt = { fingerprint, requestKey: crypto.randomUUID() }; if (this.shippingAttempt.fingerprint !== fingerprint)
+        throw Error('RETRY_SAME_SHIPPING_REQUEST'); try {
+        await this.call(p, { ...body, requestKey: this.shippingAttempt.requestKey });
+        this.shipping = (await this.call(this.shippingPath())).shipping;
+        this.shippingAttempt = null;
+        return this.shipping;
+    }
+    catch (e) {
+        if (e instanceof ApiError && e.status >= 400 && e.status < 500)
+            this.shippingAttempt = null;
+        throw e;
+    } }); }
+    async preparePayment(method) { return this.exclusive(async () => { const o = this.order; if (!o || o.status !== 'DEMO_RESERVED' || !o.paymentStatus)
+        throw Error('PAYMENT_DEMO_DISABLED'); if (!this.paymentAttempt || this.paymentAttempt.orderId !== o.id)
+        this.paymentAttempt = { orderId: o.id, method, requestKey: crypto.randomUUID() }; if (this.paymentAttempt.method !== method)
+        throw Error('RETRY_SAME_PAYMENT_METHOD'); const attempt = this.paymentAttempt; try {
+        await this.call('/orders/' + encodeURIComponent(o.id) + '/payment', { method, requestKey: attempt.requestKey });
+        this.order = await this.call('/orders/' + encodeURIComponent(o.id));
+        this.paymentAttempt = null;
+        return this.order;
+    }
+    catch (e) {
+        if (e instanceof ApiError && e.status >= 400 && e.status < 500)
+            this.paymentAttempt = null;
+        throw e;
+    } }); }
+    async refreshOrder() { return this.exclusive(async () => { if (!this.order)
+        throw Error('ORDER_REQUIRED'); this.order = await this.call('/orders/' + encodeURIComponent(this.order.id)); if (this.order.paymentStatus && !['NOT_PREPARED', 'SIMULATED_FAILED'].includes(this.order.paymentStatus))
+        this.paymentAttempt = null; return this.order; }); }
+    async cancel() { return this.exclusive(async () => { if (!this.order || this.order.status !== 'DEMO_RESERVED')
+        throw Error('ORDER_REQUIRED'); this.order = await this.call('/orders/' + encodeURIComponent(this.order.id) + '/cancel', {}); return this.order; }); }
+}
+
+return {ApiError,money,initialConfig,filterProducts,requestedProduct,extendedProfiles,validConfig,Store};})();
+const Configurator=(()=>{const {extendedProfiles,validConfig}=Client;
+const opts = (values) => values.map(value => ({ value, label: value }));
+const select = (key, label, options) => ({ key, label, type: 'select', options: opts(options) });
+const num = (key, label, min = 1, max = 10000, step = 1) => ({ key, label, type: 'number', min, max, step });
+const check = (key, label) => ({ key, label, type: 'checkbox' });
+const labels = { cut: 'Tăiere la ghilotină', crease: 'Biguire', fold: 'Fălțuire', 'lam-matte': 'Plastifiere mată', 'lam-gloss': 'Plastifiere lucioasă', 'lam-soft': 'Plastifiere soft-touch', staple: 'Capsare simplă', saddle: 'Capsare tip broșură', 'wire-o': 'Legare Wire-O', microperf: 'Microperforare', round: 'Rotunjire colțuri', tape: 'Aplicare bandă adezivă', assemble: 'Asamblare și lipire' };
+const finishingLabels = labels;
+const profileLabels = { flat: 'Plan', folded: 'Fălțuit', saddle: 'Capsat la mijloc', wire: 'Wire-O', assembly: 'Asamblat' };
+function profiles(p) { if (p.profile !== 'multi')
+    return [p.profile]; return ['flat', ...(p.allowedFinishingCandidates.includes('fold') ? ['folded'] : []), ...(p.allowedFinishingCandidates.includes('saddle') ? ['saddle'] : []), ...(p.allowedFinishingCandidates.includes('wire-o') ? ['wire'] : [])]; }
+const multiProfiles = { menu: ['flat', 'folded', 'saddle', 'wire'], invitation: ['flat', 'folded'], notebook: ['saddle', 'wire'], notepad: ['flat', 'wire'], planner: ['flat', 'wire'], 'color-doc': ['flat', 'wire'], 'mono-doc': ['flat', 'wire'] };
+function availableProfiles(p) { return p.profile === 'multi' ? (multiProfiles[p.id] || profiles(p)) : profiles(p); }
+const materials = ['Offset', 'Cretată mată', 'Cretată lucioasă', 'Carton necretat', 'Carton texturat', 'Reciclat', 'Alt material – verificare operator'];
+const demoMaterial = 'Carton demonstrativ SRA3';
+const paperDemo = 'Hârtie demonstrativă SRA3';
+const isExtended = (p) => Object.hasOwn(extendedProfiles, p.id) && p.demoQuoteEnabled;
+function newDraft(p, profile = availableProfiles(p)[0]) { const [w, h] = isExtended(p) && profile === 'saddle' ? [105, 148] : isExtended(p) && p.id === 'poster' ? [210, 297] : p.exampleSizesMm[0] || [0, 0]; return { profile, widthMm: w, heightMm: h, quantity: isExtended(p) && profile === 'saddle' ? 100 : 500, material: p.id === 'business-card' ? demoMaterial : isExtended(p) ? paperDemo : materials[0], grammage: p.id === 'business-card' ? 0 : 120, color: p.id === 'mono-doc' ? 'Alb-negru' : 'Color', sides: profile === 'saddle' ? '2' : '2', urgent: false, lamination: 'none', lamFaces: '1', foldType: 'Bifold', pageCount: 16, leafCount: 20, bindingEdge: 'Stânga', cover: 'Același material', coverMaterial: materials[1], coverGrammage: 250, blankWidth: 0, blankHeight: 0, join: 'Bandă adezivă', perforationPosition: 0, radius: 3, crease: false, staple: false, microperf: false, round: false, tape: false, assemble: false }; }
+function fields(p, d) {
+    const profile = d.profile, allowed = p.allowedFinishingCandidates;
+    const demo = (d.material === demoMaterial && p.id === 'business-card') || (d.material === paperDemo && isExtended(p));
+    const dimensions = profile === 'folded' ? 'deschis' : profile === 'flat' ? 'finit' : 'închis/finit';
+    const f = [{ key: 'profile', label: 'Construcție', type: 'select', options: availableProfiles(p).map(value => ({ value, label: profileLabels[value] })) }, num('widthMm', `Lățime ${dimensions} (mm)`, 1, 660), num('heightMm', `Înălțime ${dimensions} (mm)`, 1, 660), num('quantity', 'Cantitate', 1, 10000), select('material', 'Material', p.id === 'business-card' ? [demoMaterial, ...materials] : isExtended(p) ? [paperDemo, ...materials] : materials)];
+    if (!demo)
+        f.push(num('grammage', 'Gramaj (g/m²) – propus', 60, 350));
+    f.push(select('color', 'Imprimare', p.id === 'mono-doc' ? ['Alb-negru'] : p.id === 'color-doc' ? ['Color'] : ['Color', 'Alb-negru']), { key: 'sides', label: 'Fețe imprimate', type: 'select', options: (profile === 'saddle' ? ['2'] : ['1', '2']).map(value => ({ value, label: value === '1' ? 'Față' : 'Față-verso' })) }, check('urgent', 'Producție urgentă'));
+    if (profile === 'folded')
+        f.push(select('foldType', 'Tip fălțuire – panouri egale', ['Bifold', 'Trifold', 'Z']));
+    if (profile === 'saddle')
+        f.push(num('pageCount', 'Total pagini inclusiv copertă', 4, 200, 4));
+    if (profile === 'wire')
+        f.push(num('leafCount', 'Număr de file (nu pagini)', 1, 200), select('bindingEdge', 'Margine de legare', ['Stânga', 'Sus']));
+    if (profile === 'saddle' || profile === 'wire') {
+        f.push(select('cover', 'Copertă', ['Același material', 'Material separat']));
+        if (d.cover === 'Material separat')
+            f.push(select('coverMaterial', 'Material copertă', materials), num('coverGrammage', 'Gramaj copertă (g/m²)', 60, 350));
+    }
+    if (profile === 'assembly')
+        f.push(num('blankWidth', 'Lățime desfășurată (mm)', 1, 660), num('blankHeight', 'Înălțime desfășurată (mm)', 1, 660), select('join', 'Asamblare', ['Bandă adezivă', 'Lipire']));
+    const lam = allowed.filter(x => x.startsWith('lam-'));
+    if (lam.length) {
+        f.push({ key: 'lamination', label: profile === 'saddle' || profile === 'wire' ? 'Plastifiere copertă' : 'Plastifiere', type: 'select', options: [{ value: 'none', label: 'Fără plastifiere' }, ...lam.map(value => ({ value, label: labels[value] }))] });
+        if (d.lamination !== 'none')
+            f.push({ key: 'lamFaces', label: 'Fețe plastifiate', type: 'select', options: [{ value: '1', label: 'O față' }, { value: '2', label: 'Ambele fețe' }] });
+    }
+    for (const key of ['crease', 'staple', 'microperf', 'round', 'tape', 'assemble'])
+        if (allowed.includes(key) && !(key === 'staple' && ['saddle', 'wire'].includes(profile)) && !(key === 'crease' && ['folded', 'assembly'].includes(profile)) && !(key === 'round' && profile !== 'flat') && !(profile === 'assembly' && ['tape', 'assemble'].includes(key)))
+            f.push(check(key, labels[key]));
+    if (allowed.includes('microperf') && d.microperf)
+        f.push(num('perforationPosition', 'Microperforare – distanță de la muchia stângă (mm)', 1, 659));
+    if (allowed.includes('round') && profile === 'flat' && d.round)
+        f.push(num('radius', 'Rază colțuri (toate 4, mm)', 1, 25));
+    return f;
+}
+function validateDraft(p, d) {
+    const issues = [];
+    for (const f of fields(p, d)) {
+        const v = d[f.key];
+        if (f.type === 'number' && (typeof v !== 'number' || !Number.isSafeInteger(v) || v < f.min || v > f.max || (v - f.min) % (f.step || 1) !== 0))
+            issues.push(f.label + ': valoare invalidă');
+        if (f.type === 'select' && !f.options?.some(o => o.value === v))
+            issues.push(f.label + ': opțiune invalidă');
+        if (f.type === 'checkbox' && typeof v !== 'boolean')
+            issues.push(f.label + ': valoare invalidă');
+    }
+    if (d.profile === 'folded' && Number(d.widthMm) % (d.foldType === 'Bifold' ? 2 : 3) !== 0)
+        issues.push('Pentru panouri egale, lățimea deschisă trebuie să fie divizibilă cu numărul de panouri (mm întregi).');
+    if (d.profile === 'assembly' && (Number(d.blankWidth) < Number(d.widthMm) || Number(d.blankHeight) < Number(d.heightMm)))
+        issues.push('Desfășurata trebuie să cuprindă dimensiunile finite; geometria necesită validare.');
+    if (p.allowedFinishingCandidates.includes('microperf') && d.microperf && Number(d.perforationPosition) >= Number(d.widthMm))
+        issues.push('Microperforarea trebuie să fie în interiorul produsului.');
+    if (p.allowedFinishingCandidates.includes('round') && d.profile === 'flat' && d.round && 2 * Number(d.radius) > Math.min(Number(d.widthMm), Number(d.heightMm)))
+        issues.push('Raza depășește jumătate din latura minimă.');
+    return issues;
+}
+function demoProjection(p, d) { if (!p.demoQuoteEnabled || p.commercialEnabled || d.color !== 'Color' || d.lamination !== 'none' || ['round', 'crease', 'staple', 'microperf', 'tape', 'assemble'].some(k => d[k] === true) || validateDraft(p, d).length)
+    return null; const c = { productId: p.id, widthMm: Number(d.widthMm), heightMm: Number(d.heightMm), quantity: Number(d.quantity), sides: Number(d.sides), urgent: d.urgent === true }; if (p.id === 'business-card') {
+    if (d.material !== demoMaterial || d.profile !== 'flat')
+        return null;
+}
+else {
+    if (!isExtended(p) || d.material !== paperDemo || d.profile !== extendedProfiles[p.id])
+        return null;
+    c.material = 'DEMO-PAPER-SRA3';
+    c.profile = extendedProfiles[p.id];
+    if (c.profile === 'folded')
+        c.foldType = String(d.foldType);
+    if (c.profile === 'saddle') {
+        if (d.cover !== 'Același material')
+            return null;
+        c.pageCount = Number(d.pageCount);
+    }
+} return validConfig(c) ? c : null; }
+function changeDraft(p, d, key, value) { if (key === 'profile') {
+    if (!availableProfiles(p).includes(value))
+        return d;
+    return { ...newDraft(p, value), quantity: d.quantity, material: d.material, grammage: d.grammage, color: d.color, urgent: d.urgent };
+} if (key === 'material' && (d.material === demoMaterial || d.material === paperDemo) && value !== demoMaterial && value !== paperDemo)
+    return { ...d, material: value, grammage: 300 }; return fields(p, d).some(f => f.key === key) ? { ...d, [key]: value } : d; }
+function draftSummary(p, d) { return { productId: p.id, configuration: Object.fromEntries(fields(p, d).map(f => [f.key, d[f.key]])), validationIssues: validateDraft(p, d), requiresOperatorValidation: true, commercialAuthorization: false }; }
+
+return {finishingLabels,profiles,availableProfiles,newDraft,fields,validateDraft,demoProjection,changeDraft,draftSummary};})();
+const catalog={"categories":[{"id":"business","nameRo":"Business","nameEn":"Business"},{"id":"marketing","nameRo":"Marketing","nameEn":"Marketing"},{"id":"editorial","nameRo":"Editorial","nameEn":"Publishing"},{"id":"horeca","nameRo":"HoReCa","nameEn":"Hospitality"},{"id":"events","nameRo":"Evenimente","nameEn":"Events"},{"id":"calendars","nameRo":"Calendare","nameEn":"Calendars"},{"id":"stationery","nameRo":"Papetărie","nameEn":"Stationery"},{"id":"retail","nameRo":"Retail","nameEn":"Retail"},{"id":"packaging","nameRo":"Ambalaje","nameEn":"Packaging"},{"id":"custom","nameRo":"Print personalizat","nameEn":"Custom printing"}],"products":[{"id":"business-card","categoryId":"business","nameRo":"Cărți de vizită","exampleSizesMm":[[90,50],[85,55]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft","round"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Business cards","enabled":true,"demoQuoteEnabled":true},{"id":"letterhead","categoryId":"business","nameRo":"Foi cu antet","exampleSizesMm":[[210,297]],"profile":"flat","allowedFinishingCandidates":["cut"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Letterheads","enabled":true,"demoQuoteEnabled":false},{"id":"folder","categoryId":"business","nameRo":"Mape simple","exampleSizesMm":[[210,297]],"profile":"assembly","allowedFinishingCandidates":["cut","crease","fold","lam-matte","lam-gloss","lam-soft","tape","assemble"],"requiresValidation":["validate_flat_blank_and_pocket_geometry"],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Presentation folders","enabled":true,"demoQuoteEnabled":false},{"id":"form","categoryId":"business","nameRo":"Formulare","exampleSizesMm":[[210,297],[148,210]],"profile":"flat","allowedFinishingCandidates":["cut","staple","microperf"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Forms","enabled":true,"demoQuoteEnabled":false},{"id":"flyer","categoryId":"marketing","nameRo":"Flyere","exampleSizesMm":[[105,148],[148,210],[210,297]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Flyers","enabled":true,"demoQuoteEnabled":true},{"id":"leaflet","categoryId":"marketing","nameRo":"Pliante","exampleSizesMm":[[210,297],[297,420]],"profile":"folded","allowedFinishingCandidates":["cut","crease","fold","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Folded leaflets","enabled":true,"demoQuoteEnabled":true},{"id":"poster","categoryId":"marketing","nameRo":"Afișe","exampleSizesMm":[[297,420],[320,450]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft"],"requiresValidation":["validate_printable_area"],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Posters","enabled":true,"demoQuoteEnabled":true},{"id":"voucher","categoryId":"marketing","nameRo":"Vouchere","exampleSizesMm":[[210,99]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft","round","microperf"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Vouchers","enabled":true,"demoQuoteEnabled":false},{"id":"coupon","categoryId":"marketing","nameRo":"Cupoane","exampleSizesMm":[[90,50],[105,74]],"profile":"flat","allowedFinishingCandidates":["cut","microperf"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Coupons","enabled":true,"demoQuoteEnabled":false},{"id":"brochure","categoryId":"editorial","nameRo":"Broșuri","exampleSizesMm":[[148,210],[210,297]],"profile":"saddle","allowedFinishingCandidates":["cut","saddle","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Brochures","enabled":true,"demoQuoteEnabled":true},{"id":"catalog","categoryId":"editorial","nameRo":"Cataloage","exampleSizesMm":[[148,210],[210,297]],"profile":"saddle","allowedFinishingCandidates":["cut","saddle","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Catalogues","enabled":true,"demoQuoteEnabled":true},{"id":"magazine","categoryId":"editorial","nameRo":"Reviste","exampleSizesMm":[[148,210],[210,297]],"profile":"saddle","allowedFinishingCandidates":["cut","saddle","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Magazines","enabled":true,"demoQuoteEnabled":false},{"id":"manual","categoryId":"editorial","nameRo":"Manuale","exampleSizesMm":[[148,210],[210,297]],"profile":"wire","allowedFinishingCandidates":["cut","wire-o","lam-matte","lam-gloss","lam-soft","staple"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Manuals","enabled":true,"demoQuoteEnabled":false},{"id":"menu","categoryId":"horeca","nameRo":"Meniuri","exampleSizesMm":[[148,210],[210,297]],"profile":"multi","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft","round","crease","fold","wire-o","saddle"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Menus","enabled":true,"demoQuoteEnabled":false},{"id":"price-list","categoryId":"horeca","nameRo":"Liste de prețuri","exampleSizesMm":[[210,297],[148,210]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft","round"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Price lists","enabled":true,"demoQuoteEnabled":false},{"id":"placemat","categoryId":"horeca","nameRo":"Suporturi de farfurii","exampleSizesMm":[[297,420]],"profile":"flat","allowedFinishingCandidates":["cut"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Placemats","enabled":true,"demoQuoteEnabled":false},{"id":"table-tent","categoryId":"horeca","nameRo":"Display-uri de masă","exampleSizesMm":[[100,150]],"profile":"assembly","allowedFinishingCandidates":["cut","crease","fold","lam-matte","lam-gloss","lam-soft","tape","assemble"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Table displays","enabled":true,"demoQuoteEnabled":false},{"id":"invitation","categoryId":"events","nameRo":"Invitații","exampleSizesMm":[[105,148],[148,210]],"profile":"multi","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft","round","crease","fold"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Invitations","enabled":true,"demoQuoteEnabled":false},{"id":"greeting-card","categoryId":"events","nameRo":"Felicitări","exampleSizesMm":[[105,148],[148,210]],"profile":"folded","allowedFinishingCandidates":["cut","crease","fold","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Greeting cards","enabled":true,"demoQuoteEnabled":false},{"id":"diploma","categoryId":"events","nameRo":"Diplome","exampleSizesMm":[[210,297],[297,420]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Certificates","enabled":true,"demoQuoteEnabled":false},{"id":"event-ticket","categoryId":"events","nameRo":"Bilete","exampleSizesMm":[[210,70]],"profile":"flat","allowedFinishingCandidates":["cut","microperf"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Event tickets","enabled":true,"demoQuoteEnabled":false},{"id":"place-card","categoryId":"events","nameRo":"Cartonașe de masă","exampleSizesMm":[[90,50]],"profile":"folded","allowedFinishingCandidates":["cut","crease","fold","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Place cards","enabled":true,"demoQuoteEnabled":false},{"id":"desk-calendar","categoryId":"calendars","nameRo":"Calendare de birou","exampleSizesMm":[[210,100],[210,148]],"profile":"wire","allowedFinishingCandidates":["cut","wire-o","lam-matte","lam-gloss","lam-soft","crease","fold","assemble"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Desk calendars","enabled":true,"demoQuoteEnabled":false},{"id":"wall-calendar","categoryId":"calendars","nameRo":"Calendare de perete","exampleSizesMm":[[210,297],[297,420]],"profile":"wire","allowedFinishingCandidates":["cut","wire-o","lam-matte","lam-gloss","lam-soft"],"requiresValidation":["validate_hanging_system"],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Wall calendars","enabled":true,"demoQuoteEnabled":false},{"id":"pocket-calendar","categoryId":"calendars","nameRo":"Calendare de buzunar","exampleSizesMm":[[85,55],[90,50]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft","round"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Pocket calendars","enabled":true,"demoQuoteEnabled":false},{"id":"planner-book","categoryId":"stationery","nameRo":"Agende","exampleSizesMm":[[148,210],[210,297]],"profile":"wire","allowedFinishingCandidates":["cut","wire-o","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Diaries","enabled":true,"demoQuoteEnabled":false},{"id":"notebook","categoryId":"stationery","nameRo":"Caiete","exampleSizesMm":[[148,210],[210,297]],"profile":"multi","allowedFinishingCandidates":["cut","wire-o","lam-matte","lam-gloss","lam-soft","saddle"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Notebooks","enabled":true,"demoQuoteEnabled":false},{"id":"notepad","categoryId":"stationery","nameRo":"Blocnotesuri","exampleSizesMm":[[105,148],[148,210]],"profile":"multi","allowedFinishingCandidates":["cut","wire-o","lam-matte","lam-gloss","lam-soft","staple"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Notepads","enabled":true,"demoQuoteEnabled":false},{"id":"planner","categoryId":"stationery","nameRo":"Planificatoare","exampleSizesMm":[[210,297],[297,420]],"profile":"multi","allowedFinishingCandidates":["cut","wire-o","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Planners","enabled":true,"demoQuoteEnabled":false},{"id":"hang-tag","categoryId":"retail","nameRo":"Etichete de carton","exampleSizesMm":[[50,90]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft","round"],"requiresValidation":["validate_hole_punch_if_requested"],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Hang tags","enabled":true,"demoQuoteEnabled":false},{"id":"loyalty-card","categoryId":"retail","nameRo":"Carduri de fidelitate","exampleSizesMm":[[85,55]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft","round"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Loyalty cards","enabled":true,"demoQuoteEnabled":false},{"id":"gift-card","categoryId":"retail","nameRo":"Carduri cadou","exampleSizesMm":[[85,55],[105,148]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft","round"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Gift cards","enabled":true,"demoQuoteEnabled":false},{"id":"product-card","categoryId":"retail","nameRo":"Cartonașe de produs","exampleSizesMm":[[105,148],[90,50]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft","round"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Product cards","enabled":true,"demoQuoteEnabled":false},{"id":"sleeve","categoryId":"packaging","nameRo":"Manșoane","exampleSizesMm":[],"profile":"assembly","allowedFinishingCandidates":["cut","crease","fold","lam-matte","lam-gloss","lam-soft","tape","assemble"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Sleeves","enabled":true,"demoQuoteEnabled":false},{"id":"insert","categoryId":"packaging","nameRo":"Inserturi","exampleSizesMm":[],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Inserts","enabled":true,"demoQuoteEnabled":false},{"id":"belly-band","categoryId":"packaging","nameRo":"Benzi de ambalare","exampleSizesMm":[],"profile":"assembly","allowedFinishingCandidates":["cut","crease","fold","lam-matte","lam-gloss","lam-soft","tape","assemble"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Packaging bands","enabled":true,"demoQuoteEnabled":false},{"id":"card-support","categoryId":"packaging","nameRo":"Suporturi de carton simple","exampleSizesMm":[],"profile":"assembly","allowedFinishingCandidates":["cut","crease","fold","lam-matte","lam-gloss","lam-soft","tape","assemble"],"requiresValidation":["validate_rectangular_blank_geometry"],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Simple cardboard stands","enabled":true,"demoQuoteEnabled":false},{"id":"color-doc","categoryId":"custom","nameRo":"Documente color","exampleSizesMm":[[210,297],[297,420]],"profile":"multi","allowedFinishingCandidates":["cut","staple","wire-o"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Colour documents","enabled":true,"demoQuoteEnabled":false},{"id":"mono-doc","categoryId":"custom","nameRo":"Documente alb-negru","exampleSizesMm":[[210,297],[297,420]],"profile":"multi","allowedFinishingCandidates":["cut","staple","wire-o"],"requiresValidation":[],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Black-and-white documents","enabled":true,"demoQuoteEnabled":false},{"id":"photo","categoryId":"custom","nameRo":"Fotografii pe hârtie compatibilă","exampleSizesMm":[[100,150],[130,180],[210,297]],"profile":"flat","allowedFinishingCandidates":["cut","lam-matte","lam-gloss","lam-soft"],"requiresValidation":["validate_media_compatibility"],"commercialEnabled":false,"customSizeCandidate":true,"nameEn":"Photos on compatible paper","enabled":true,"demoQuoteEnabled":false}]};
+const $=id=>document.getElementById(id);
+let locale='ro',category='',selected=null,draft=null;
+const copy={ro:{kicker:'TIPOGRAFIE DIGITALĂ ONLINE',hero:'Ideile tale. Printul nostru.',intro:'Cărți de vizită, pliante, cataloage și multe altele.',market:'Livrare exclusiv în România. Prețuri în RON.',flag:'Preview static · fără comenzi reale',notice:'Explorează catalogul și configuratorul existent. Această versiune nu calculează prețuri, nu trimite comenzi și nu colectează date.',heading:'Ce imprimăm astăzi?',candidate:'Opțiuni propuse, supuse validării tehnologice.',summary:'Rezumat configurație',footer:'PrintIdoo · by Kobol Design · Mediu demonstrativ',search:'Caută produse',count:'produse',open:'Configurează produsul',empty:'Niciun produs găsit.',categories:'Categorii',all:'Toate',yes:'Da',no:'Nu'},en:{kicker:'ONLINE DIGITAL PRINTING',hero:'Your ideas. Our printing.',intro:'Business cards, leaflets, catalogues and more.',market:'Delivery in Romania only. Prices in RON.',flag:'Static preview · no real orders',notice:'Explore the existing catalogue and configurator. This version does not calculate prices, submit orders or collect data.',heading:'What are we printing today?',candidate:'Proposed options, subject to technical validation.',summary:'Configuration summary',footer:'PrintIdoo · by Kobol Design · Demonstration',search:'Search products',count:'products',open:'Configure product',empty:'No products found.',categories:'Categories',all:'All',yes:'Yes',no:'No'}};
+const tr=s=>I18N.translate(s,locale),name=p=>I18N.localizedName(p,locale);
+const make=(tag,s='',cls='')=>{const el=document.createElement(tag);el.textContent=s;if(cls)el.className=cls;return el;};
+function shell(){document.documentElement.lang=locale;for(const e of document.querySelectorAll('[data-copy]'))e.textContent=copy[locale][e.dataset.copy];$('search').placeholder=copy[locale].search;$('search').setAttribute('aria-label',copy[locale].search);$('categories').setAttribute('aria-label',copy[locale].categories);for(const l of ['ro','en'])$('locale-'+l).setAttribute('aria-pressed',String(l===locale));}
+function renderCatalog(){const nav=$('categories');nav.replaceChildren();for(const c of [{id:'',nameRo:'Toate',nameEn:'All'},...catalog.categories]){const b=make('button',name(c),'secondary');b.setAttribute('aria-pressed',String(category===c.id));b.onclick=()=>{category=c.id;renderCatalog()};nav.append(b)}const items=Client.filterProducts(catalog,category,$('search').value,locale);$('count').textContent=items.length+' '+copy[locale].count;const out=$('products');out.replaceChildren();for(const p of items){const b=make('button','','product');b.dataset.product=p.id;b.setAttribute('aria-pressed',String(selected?.id===p.id));const a=make('div','','art');a.dataset.family=p.categoryId;a.setAttribute('aria-hidden','true');a.append(make('i'),make('i'),make('i'));b.append(a,make('strong',name(p)),make('small',copy[locale].open));b.onclick=()=>{selected=p;draft=Configurator.newDraft(p);renderCatalog();renderConfig();$('config').scrollIntoView({block:'start'});};out.append(b)}if(!items.length)out.append(make('p',copy[locale].empty));}
+function validation(){const issues=Configurator.validateDraft(selected,draft);$('issues').replaceChildren(...issues.map(s=>make('li',I18N.localizedIssue(s,locale))));$('issues').hidden=!issues.length;$('summary').disabled=!!issues.length;$('draft-summary').hidden=true;}
+function renderConfig(){if(!selected)return;$('config').hidden=false;$('config-title').textContent=name(selected);const out=$('dynamic-fields');out.replaceChildren();for(const f of Configurator.fields(selected,draft)){const label=make('label',tr(f.label));const input=make(f.type==='select'?'select':'input');input.dataset.field=f.key;if(f.type==='select'){for(const o of f.options){const option=make('option',tr(o.label));option.value=o.value;input.append(option)}input.value=String(draft[f.key])}else{input.type=f.type;if(f.type==='checkbox')input.checked=draft[f.key]===true;else{input.min=f.min;input.max=f.max;input.step=f.step;input.value=String(draft[f.key])}}const update=()=>{draft=Configurator.changeDraft(selected,draft,f.key,f.type==='checkbox'?input.checked:f.type==='number'?input.valueAsNumber:input.value);if(f.type==='number')validation();else renderConfig()};if(f.type==='number')input.oninput=update;else input.onchange=update;label.append(input);out.append(label)}validation()}
+$('summary').onclick=()=>{if(!selected||Configurator.validateDraft(selected,draft).length)return;const dl=make('dl');for(const f of Configurator.fields(selected,draft)){const v=draft[f.key],option=f.options?.find(o=>o.value===v);dl.append(make('dt',tr(f.label)),make('dd',typeof v==='boolean'?(v?copy[locale].yes:copy[locale].no):tr(String(option?.label??v))))}$('draft-summary').replaceChildren(dl);$('draft-summary').hidden=false;};
+$('search').oninput=renderCatalog;for(const l of ['ro','en'])$('locale-'+l).onclick=()=>{locale=l;shell();renderCatalog();renderConfig()};shell();renderCatalog();
+</script></body></html>
