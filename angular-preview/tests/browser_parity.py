@@ -53,20 +53,23 @@ with TemporaryDirectory() as directory:
                 for page in [old, new]:
                     page.locator("#locale-" + locale).click()
                     expect(page.locator("html")).to_have_attribute("lang", locale)
-                assert old.locator("[data-product] strong").all_text_contents() == new.locator("[data-product] strong").all_text_contents()
+                expect(new.locator("[data-product] strong")).to_have_text(old.locator("[data-product] strong").all_text_contents())
                 for product in ids:
                     for page in [old, new]:
                         page.locator(f'[data-product="{product}"]').click()
                         expect(page.locator("#config")).to_be_visible()
                     expect(new.locator("#config-title")).to_have_text(old.locator("#config-title").inner_text())
                     compare_fields(old, new, (locale, product))
+                print(f"PRINTIDOO_CATALOG_PARITY_{locale.upper()}=PASS ({len(ids)} products)", flush=True)
             for page in [old, new]:
                 page.locator("#locale-ro").click()
                 page.locator("#search").fill("carti de vizita")
                 expect(page.locator("[data-product]")).to_have_count(1)
                 page.locator('[data-product="business-card"]').click()
+                expect(page.locator("#config-title")).to_have_text("Cărți de vizită")
                 page.locator('[data-field="quantity"]').fill("750")
                 page.locator("#locale-en").click()
+                expect(page.locator("#config-title")).to_have_text("Business cards")
                 expect(page.locator('[data-field="quantity"]')).to_have_value("750")
                 page.locator('[data-field="quantity"]').fill("0")
                 expect(page.locator("#summary")).to_be_disabled()
@@ -74,8 +77,8 @@ with TemporaryDirectory() as directory:
                 expect(page.locator("#summary")).to_be_enabled()
                 page.locator("#summary").click()
                 expect(page.locator("#draft-summary")).to_be_visible()
-            assert old.locator("#draft-summary dt").all_text_contents() == new.locator("#draft-summary dt").all_text_contents()
-            assert old.locator("#draft-summary dd").all_text_contents() == new.locator("#draft-summary dd").all_text_contents()
+            expect(new.locator("#draft-summary dt")).to_have_text(old.locator("#draft-summary dt").all_text_contents())
+            expect(new.locator("#draft-summary dd")).to_have_text(old.locator("#draft-summary dd").all_text_contents())
             for page in [old, new]:
                 page.locator("#search").fill("")
                 page.set_viewport_size({"width": 390, "height": 844})
