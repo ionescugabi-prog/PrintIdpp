@@ -1,0 +1,51 @@
+<header>
+  <a class="brand" href="#top">Print<span>I</span><b>d</b><em>oo</em></a><span>by Kobol Design</span>
+  <nav aria-label="Limbă / Language">
+    <button class="secondary" id="locale-ro" lang="ro" [attr.aria-pressed]="state.locale() === 'ro'" (click)="locale('ro')">RO</button>
+    <button class="secondary" id="locale-en" lang="en" [attr.aria-pressed]="state.locale() === 'en'" (click)="locale('en')">EN</button>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero"><small>{{state.words()['kicker']}}</small><h1>{{state.words()['hero']}}</h1><p>{{state.words()['intro']}}</p><p>{{state.words()['market']}}</p><span class="flag">{{state.words()['flag']}}</span></section>
+  <p class="notice">{{state.words()['notice']}}</p>
+  <section id="catalog">
+    <div class="catalog-head"><h2>{{state.words()['heading']}}</h2><input id="search" type="search" [placeholder]="state.words()['search']" [attr.aria-label]="state.words()['search']" [value]="state.search()" (input)="search($event)"></div>
+    <nav id="categories" [attr.aria-label]="state.words()['categories']">
+      @for(c of state.categories; track c.id) { <button class="secondary" [attr.aria-pressed]="state.category() === c.id" (click)="state.category.set(c.id)">{{state.name(c)}}</button> }
+    </nav>
+    <p id="count" role="status">{{state.products().length}} {{state.words()['count']}}</p>
+    <div class="products" id="products">
+      @for(p of state.products(); track p.id) {
+        <button class="product" [attr.data-product]="p.id" [attr.aria-pressed]="state.selected()?.id === p.id" (click)="open(p)"><div class="art" [attr.data-family]="p.categoryId" aria-hidden="true"><i></i><i></i><i></i></div><strong>{{state.name(p)}}</strong><small>{{state.words()['open']}}</small></button>
+      } @empty { <p>{{state.words()['empty']}}</p> }
+    </div>
+    @if(state.selected(); as product) {
+      <section id="config" class="panel" #config>
+        <h2 id="config-title">{{state.name(product)}}</h2><p>{{state.words()['candidate']}}</p>
+        <div id="dynamic-fields">
+          @for(f of state.fields(); track f.key) {
+            <label>{{state.tr(f.label)}}
+              @switch(f.type) {
+                @case('select') { <select [attr.data-field]="f.key" [value]="state.value(f)" (change)="select(f.key,$event)">
+                  @for(o of f.options ?? []; track o.value) { <option [value]="o.value">{{state.tr(o.label)}}</option> }
+                </select> }
+                @case('number') { <input type="number" [attr.data-field]="f.key" [attr.min]="f.min" [attr.max]="f.max" [attr.step]="f.step" [value]="state.value(f)" (input)="number(f.key,$event)"> }
+                @case('checkbox') { <input type="checkbox" [attr.data-field]="f.key" [checked]="state.value(f) === true" (change)="check(f.key,$event)"> }
+              }
+            </label>
+          }
+        </div>
+        <ul id="issues" class="error" [hidden]="!state.issues().length">
+          @for(issue of state.issues(); track $index) { <li>{{issue}}</li> }
+        </ul>
+        <button id="summary" class="secondary" [disabled]="!!state.issues().length" (click)="state.showSummary()">{{state.words()['summary']}}</button>
+        @if(state.summary()) {
+          <div id="draft-summary"><dl>
+            @for(f of state.fields(); track f.key) { <dt>{{state.tr(f.label)}}</dt><dd>{{state.display(f)}}</dd> }
+          </dl></div>
+        }
+      </section>
+    }
+  </section>
+</main>
+<footer>{{state.words()['footer']}}</footer>

@@ -1,0 +1,16 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const html = readFileSync(join(root, '../preview/index.html'), 'utf8');
+const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+const css = html.match(/<style>([\s\S]*?)<\/style>/)?.[1];
+if (!script || !css) throw Error('Legacy preview source not found');
+const modelEnd = script.indexOf('\nconst $=id=>');
+const copyStart = script.indexOf('const copy={', modelEnd);
+const copyEnd = script.indexOf('\nconst tr=', copyStart);
+if (!script.startsWith('const I18N=') || modelEnd < 0 || copyStart < modelEnd || copyEnd < copyStart) throw Error('Preview model boundaries changed: review extraction');
+const generated = join(root, 'src/generated');
+mkdirSync(generated, { recursive: true });
+writeFileSync(join(generated, 'model.mjs'), '// Generated from public preview/index.html. Do not edit.\n'+script.slice(0, modelEnd)+'\n'+script.slice(copyStart,copyEnd)+'\nexport { I18N, Client, Configurator, catalog, copy };\n');
+writeFileSync(join(generated, 'preview.css'), css+'\npi-root,pi-storefront{display:block}\n');
