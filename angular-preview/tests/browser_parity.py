@@ -58,6 +58,7 @@ with TemporaryDirectory() as directory:
                     for page in [old, new]:
                         page.locator(f'[data-product="{product}"]').click()
                         expect(page.locator("#config")).to_be_visible()
+                    expect(new.locator("#config-title")).to_have_text(old.locator("#config-title").inner_text())
                     compare_fields(old, new, (locale, product))
             for page in [old, new]:
                 page.locator("#locale-ro").click()
