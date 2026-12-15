@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   candidate:
     runs-on: ubuntu-24.04
@@ -23,7 +24,16 @@ jobs:
           node-version: '24'
       - run: node --version
       - run: npm run test:model
-      - run: npm install --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: printidoo-angular-package-lock
+          path: angular-preview
+          run-id: 49526265307
+          github-token: ${{ github.token }}
+      - name: Export public dependency lock for repository import
+        run: |
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; const lock=JSON.parse(readFileSync("package-lock.json","utf8")); for(const p of Object.values(lock.packages)){if(p.resolved && !p.resolved.startsWith("https://registry.npmjs.org/")) throw Error("Unexpected dependency source");} const b=Buffer.from(JSON.stringify(lock)).toString("base64"); for(let i=0;i<b.length;i+=2000) console.log("PRINT_LOCK_CHUNK:"+i/2000+":"+b.slice(i,i+2000)); console.log("PRINT_LOCK_END:"+Math.ceil(b.length/2000));'
+      - run: npm ci --no-audit --no-fund
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with:
