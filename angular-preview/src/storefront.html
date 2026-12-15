@@ -26,8 +26,8 @@
           @for(f of state.fields(); track f.key) {
             <label>{{state.tr(f.label)}}
               @switch(f.type) {
-                @case('select') { <select [attr.data-field]="f.key" [value]="state.value(f)" (change)="select(f.key,$event)">
-                  @for(o of f.options ?? []; track o.value) { <option [value]="o.value">{{state.tr(o.label)}}</option> }
+                @case('select') { <select [attr.data-field]="f.key" (change)="select(f.key,$event)">
+                  @for(o of f.options ?? []; track o.value) { <option [value]="o.value" [selected]="o.value === state.value(f)">{{state.tr(o.label)}}</option> }
                 </select> }
                 @case('number') { <input type="number" [attr.data-field]="f.key" [attr.min]="f.min" [attr.max]="f.max" [attr.step]="f.step" [value]="state.value(f)" (input)="number(f.key,$event)"> }
                 @case('checkbox') { <input type="checkbox" [attr.data-field]="f.key" [checked]="state.value(f) === true" (change)="check(f.key,$event)"> }
