@@ -80,6 +80,50 @@ with sync_playwright() as p:
     page.locator('[data-product="business-card"]').click()
     expect(result).to_have_attribute("data-status", "empty")
     expect(pdf_input).to_have_value("")
+    # Verify actual browser downloads, PDF xref offsets and page geometry without a new dependency.
+    import re
+    def template_pdf(button, width, height, guides, folds=0):
+        with page.expect_download() as downloaded:
+            page.locator(button).click()
+        d = downloaded.value
+        assert d.suggested_filename.endswith(".pdf")
+        data = Path(d.path()).read_bytes()
+        assert data.startswith(b"%PDF-1.4")
+        assert data.rstrip().endswith(b"%%EOF")
+        start = int(re.search(rb"startxref\s+(\d+)", data).group(1))
+        assert data[start:].startswith(b"xref\n")
+        for i, offset in enumerate(re.findall(rb"(\d{10}) 00000 n ", data[start:]), 1):
+            assert data[int(offset):].startswith(f"{i} 0 obj".encode())
+        def box(key):
+            return [float(x) for x in re.search(rb"/"+key+rb" \[([^\]]+)\]", data).group(1).split()]
+        media, trim, bleed = box(b"MediaBox"), box(b"TrimBox"), box(b"BleedBox")
+        mm = lambda p: p * 25.4 / 72
+        assert abs(mm(media[2]) - width - 4) < 0.001
+        assert abs(mm(media[3]) - height - 4) < 0.001
+        assert abs(mm(trim[2]-trim[0])-width) < 0.001
+        assert abs(mm(trim[3]-trim[1])-height) < 0.001
+        assert abs(mm(trim[0])-2) < 0.001 and bleed == media
+        stream = re.search(rb"stream\n(.*?)endstream", data, re.S).group(1)
+        assert stream.count(b" l S") == folds
+        assert (b" re S" in stream) == guides
+        if guides:
+            assert b"NOT FOR PRESS" in data
+        else:
+            assert not stream.strip()
+    template_pdf("#template-download",90,50,True)
+    template_pdf("#template-clean",90,50,False)
+    page.locator('[data-field="widthMm"]').fill("100")
+    template_pdf("#template-clean",100,50,False)
+    page.locator('[data-field="widthMm"]').fill("5")
+    expect(page.locator("#template-download")).to_be_disabled()
+    page.locator('[data-product="leaflet"]').click()
+    template_pdf("#template-download",210,297,True,1)
+    page.locator('[data-field="foldType"]').select_option("Z")
+    template_pdf("#template-download",210,297,True,2)
+    page.locator('[data-product="brochure"]').click()
+    expect(page.locator("#template-dimensions")).to_contain_text("Single-page master")
+    page.locator('[data-product="folder"]').click()
+    expect(page.locator("#template-download")).to_be_disabled()
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Mobile horizontal overflow"
     assert not errors, errors
