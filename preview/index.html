@@ -6,7 +6,7 @@
 header{flex-wrap:wrap}header nav[aria-label]{display:flex;gap:4px;order:1;margin-left:auto}header nav[aria-label] button{margin:0;padding:8px 12px}
 
 .notice{padding:14px 18px;border:1px solid #d6e0ed;background:white;border-radius:12px;color:#40506a}.product[aria-pressed=true]{color:#192236;background:#edf5ff;border:2px solid #1460c8}.product:focus-visible{outline:3px solid #e3a800}.product strong{min-height:2.8em}.catalog-head input{min-width:min(100%,260px)}#dynamic-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 20px;margin-bottom:16px}#draft-summary dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}#draft-summary dd{margin:0;overflow-wrap:anywhere}#config{scroll-margin:20px}#count{color:#56647b;font-size:14px}header nav[aria-label]{margin-bottom:0} @media(max-width:480px){main{padding:12px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product{padding:8px}.product strong{font-size:14px}.art{height:86px}.panel{padding:14px}nav button{padding:8px 10px;font-size:13px}}
-</style></head><body><header><a class="brand" href="#top">Print<span>I</span><b>d</b><em>oo</em></a><span>by Kobol Design</span><nav aria-label="Limbă / Language"><button type="button" class="secondary" id="locale-ro" lang="ro">RO</button><button type="button" class="secondary" id="locale-en" lang="en">EN</button></nav></header><main id="top"><section class="hero"><small data-copy="kicker">TIPOGRAFIE DIGITALĂ ONLINE</small><h1 data-copy="hero">Ideile tale. Printul nostru.</h1><p data-copy="intro">Cărți de vizită, pliante, cataloage și multe altele.</p><p data-copy="market">Livrare exclusiv în România. Prețuri în RON.</p><span class="flag" data-copy="flag">Preview static · fără comenzi reale</span></section><p class="notice" data-copy="notice">Explorează catalogul și configuratorul existent. Această versiune nu calculează prețuri, nu trimite comenzi și nu colectează date.</p><section id="catalog"><div class="catalog-head"><h2 data-copy="heading">Ce imprimăm astăzi?</h2><input id="search" type="search" placeholder="Caută produse" aria-label="Caută produse"></div><nav id="categories" aria-label="Categorii"></nav><p id="count" role="status"></p><div class="products" id="products"></div><section id="config" class="panel" hidden><h2 id="config-title"></h2><p data-copy="candidate">Opțiuni propuse, supuse validării tehnologice.</p><div id="dynamic-fields"></div><ul id="issues" class="error" hidden></ul><section id="technology-review" aria-live="polite" aria-atomic="true" style="border:1px solid #dfe4ec;border-radius:10px;padding:12px;margin:12px 0;max-width:520px" hidden></section><button id="summary" class="secondary" data-copy="summary">Rezumat configurație</button><section id="artwork-check" style="border:1px solid #dfe4ec;border-radius:10px;padding:12px;margin:12px 0;max-width:520px;overflow-wrap:anywhere"><h3 id="artwork-title"></h3><p id="artwork-privacy"></p><label for="artwork-pdf" id="artwork-label"></label><input id="artwork-pdf" type="file" accept=".pdf,application/pdf" aria-describedby="artwork-privacy artwork-result"><button id="artwork-clear" type="button" class="secondary" hidden></button><div id="artwork-result" role="status" aria-live="polite" aria-atomic="true"></div></section><div id="draft-summary" hidden></div></section></section></main><footer><span data-copy="footer">PrintIdoo · by Kobol Design · Mediu demonstrativ</span></footer><script>const I18N=(()=>{
+</style></head><body><header><a class="brand" href="#top">Print<span>I</span><b>d</b><em>oo</em></a><span>by Kobol Design</span><nav aria-label="Limbă / Language"><button type="button" class="secondary" id="locale-ro" lang="ro">RO</button><button type="button" class="secondary" id="locale-en" lang="en">EN</button></nav></header><main id="top"><section class="hero"><small data-copy="kicker">TIPOGRAFIE DIGITALĂ ONLINE</small><h1 data-copy="hero">Ideile tale. Printul nostru.</h1><p data-copy="intro">Cărți de vizită, pliante, cataloage și multe altele.</p><p data-copy="market">Livrare exclusiv în România. Prețuri în RON.</p><span class="flag" data-copy="flag">Preview static · fără comenzi reale</span></section><p class="notice" data-copy="notice">Explorează catalogul și configuratorul existent. Această versiune nu calculează prețuri, nu trimite comenzi și nu colectează date.</p><section id="catalog"><div class="catalog-head"><h2 data-copy="heading">Ce imprimăm astăzi?</h2><input id="search" type="search" placeholder="Caută produse" aria-label="Caută produse"></div><nav id="categories" aria-label="Categorii"></nav><p id="count" role="status"></p><div class="products" id="products"></div><section id="config" class="panel" hidden><h2 id="config-title"></h2><p data-copy="candidate">Opțiuni propuse, supuse validării tehnologice.</p><div id="dynamic-fields"></div><ul id="issues" class="error" hidden></ul><section id="technology-review" aria-live="polite" aria-atomic="true" style="border:1px solid #dfe4ec;border-radius:10px;padding:12px;margin:12px 0;max-width:520px" hidden></section><button id="summary" class="secondary" data-copy="summary">Rezumat configurație</button><section id="template-panel" class="artwork-panel"><h3 id="template-title"></h3><p id="template-note"></p><p id="template-dimensions" role="status"></p><button id="template-download" type="button" class="secondary" disabled></button><button id="template-clean" type="button" class="secondary" disabled></button></section><section id="artwork-check" style="border:1px solid #dfe4ec;border-radius:10px;padding:12px;margin:12px 0;max-width:520px;overflow-wrap:anywhere"><h3 id="artwork-title"></h3><p id="artwork-privacy"></p><label for="artwork-pdf" id="artwork-label"></label><input id="artwork-pdf" type="file" accept=".pdf,application/pdf" aria-describedby="artwork-privacy artwork-result"><button id="artwork-clear" type="button" class="secondary" hidden></button><div id="artwork-result" role="status" aria-live="polite" aria-atomic="true"></div></section><div id="draft-summary" hidden></div></section></section></main><footer><span data-copy="footer">PrintIdoo · by Kobol Design · Mediu demonstrativ</span></footer><script>const I18N=(()=>{
 // PRINT.14A: adapted from GasketLab storefront-languages.ts (protected base locales)
 // and client-language-context.ts / translation-coverage.ts (coverage is separate from availability).
 // Display strings never alter stable product identifiers, configuration values or accepted prices.
@@ -757,6 +757,70 @@ async function inspectArtwork(file){
 $("artwork-pdf").onchange=()=>{const file=$("artwork-pdf").files[0];if(file)inspectArtwork(file);else resetArtwork();};
 $("artwork-clear").onclick=()=>resetArtwork();
 
+
+const templateCopy={
+ ro:{title:"Șablon grafic PDF",note:"Ghid demonstrativ, la scară 1:1: bleed 2 mm, margine de siguranță 3 mm. Roșu = tăiere, verde = siguranță, albastru = biguire. Elimină toate liniile de ghidaj din grafica finală. Parametrii comerciali nu sunt sincronizați.",guide:"Descarcă PDF cu ghidaje",clean:"Descarcă PDF fără ghidaje",invalid:"Completează configurația validă. Geometriile de asamblare, colțurile rotunjite, biguirea fără poziție și microperforarea necesită șablon tehnic validat.",tiny:"Format prea mic pentru marginea de siguranță.",fold:"Panouri egale, fără compensarea grosimii sau a panoului interior. Necesită confirmare tehnologică.",master:"Șablon de o pagină individuală, nu document multipagină impozat. Marginea de legare necesită confirmare.",error:"Nu s-a putut genera șablonul."},
+ en:{title:"PDF artwork template",note:"Demonstration guide at 1:1 scale: 2 mm bleed, 3 mm safety inset. Red = trim, green = safety, blue = crease. Remove all guide lines from final artwork. Commercial policies are not synchronized.",guide:"Download PDF with guides",clean:"Download PDF without guides",invalid:"Complete a valid configuration. Assembly geometries, rounded corners, creases without positions and microperforation require a validated technical template.",tiny:"Format too small for the safety inset.",fold:"Equal panels, without thickness or inner-panel compensation. Technical confirmation required.",master:"Single-page master, not imposed multipage artwork. Binding clearance requires confirmation.",error:"Could not generate template."}
+};
+function templateGeometry(p,d){
+ if(!p||!d||Configurator.validateDraft(p,d).length||!["flat","folded","saddle","wire"].includes(d.profile)||d.round||d.microperf||d.crease)return {error:"invalid"};
+ const w=d.widthMm,h=d.heightMm,b=2,safe=3;
+ if(w<=2*safe||h<=2*safe)return {error:"tiny"};
+ const folds=[];
+ if(d.profile==="folded"){
+  const n=d.foldType==="Bifold"?2:3;
+  if(w/n<=2*safe)return {error:"tiny"};
+  for(let i=1;i<n;i++)folds.push(w*i/n);
+ }
+ return {w,h,b,safe,folds,master:["saddle","wire"].includes(d.profile)};
+}
+// ASCII-only vector PDF. All offsets are byte offsets, since every character is ASCII.
+// Guides are visible artwork: the separate clean template contains no marks.
+function buildArtworkTemplate(g,guides){
+ const pt=n=>(n*72/25.4).toFixed(5);
+ const W=pt(g.w+2*g.b),H=pt(g.h+2*g.b),x=pt(g.b),y=pt(g.b);
+ const trim=[x,y,pt(g.b+g.w),pt(g.b+g.h)].join(" ");
+ const commands=[];
+ if(guides){
+  commands.push("q","0.3 w","1 0 0 RG",x+" "+y+" "+pt(g.w)+" "+pt(g.h)+" re S");
+  commands.push("0 0.6 0 RG","[3 2] 0 d",pt(g.b+g.safe)+" "+pt(g.b+g.safe)+" "+pt(g.w-2*g.safe)+" "+pt(g.h-2*g.safe)+" re S");
+  commands.push("0 0.35 1 RG","[4 2] 0 d");
+  for(const f of g.folds)commands.push(pt(g.b+f)+" "+y+" m "+pt(g.b+f)+" "+pt(g.b+g.h)+" l S");
+  commands.push("Q");
+ }
+ const stream=commands.join("\n")+"\n";
+ const objects=[
+ "<< /Type /Catalog /Pages 2 0 R >>",
+ "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+ "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /CropBox [0 0 "+W+" "+H+"] /BleedBox [0 0 "+W+" "+H+"] /TrimBox ["+trim+"] /Resources << >> /Contents 4 0 R >>",
+ "<< /Length "+stream.length+" >>\nstream\n"+stream+"endstream",
+ "<< /Title (PrintIdoo demonstration "+(guides?"GUIDES - REMOVE BEFORE PRINT":"blank artwork master")+") /Subject (Not production approved; 1:1 template) >>"
+ ];
+ let pdf="%PDF-1.4\n",offsets=[0];
+ for(const [i,o] of objects.entries()){offsets.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n";}
+ const start=pdf.length;
+ pdf+="xref\n0 "+offsets.length+"\n0000000000 65535 f \n"+offsets.slice(1).map(n=>String(n).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size "+offsets.length+" /Root 1 0 R /Info 5 0 R >>\nstartxref\n"+start+"\n%%EOF\n";
+ return pdf;
+}
+function renderTemplate(){
+ const t=templateCopy[locale],g=templateGeometry(selected,draft);
+ $("template-title").textContent=t.title;$("template-note").textContent=t.note;
+ $("template-download").textContent=t.guide;$("template-clean").textContent=t.clean;
+ $("template-download").disabled=!!g.error;$("template-clean").disabled=!!g.error;
+ $("template-dimensions").textContent=g.error?t[g.error]:g.w+" × "+g.h+" mm · "+(g.w+2*g.b)+" × "+(g.h+2*g.b)+" mm PDF"+(g.folds.length?" · "+t.fold:"")+(g.master?" · "+t.master:"");
+}
+function downloadTemplate(guides){
+ const g=templateGeometry(selected,draft);if(g.error)return;
+ try{
+  const blob=new Blob([buildArtworkTemplate(g,guides)],{type:"application/pdf"});
+  const url=URL.createObjectURL(blob),a=make("a");
+  a.href=url;a.download="printidoo-"+selected.id+"-"+g.w+"x"+g.h+(guides?"-guides":"-blank")+".pdf";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch{$("template-dimensions").textContent=templateCopy[locale].error;}
+}
+$("template-download").onclick=()=>downloadTemplate(true);
+$("template-clean").onclick=()=>downloadTemplate(false);
+
 const copy={ro:{kicker:'TIPOGRAFIE DIGITALĂ ONLINE',hero:'Ideile tale. Printul nostru.',intro:'Cărți de vizită, pliante, cataloage și multe altele.',market:'Livrare exclusiv în România. Prețuri în RON.',flag:'Preview static · fără comenzi reale',notice:'Explorează catalogul și configuratorul existent. Această versiune nu calculează prețuri, nu trimite comenzi și nu colectează date.',heading:'Ce imprimăm astăzi?',candidate:'Opțiuni propuse, supuse validării tehnologice.',summary:'Rezumat configurație',footer:'PrintIdoo · by Kobol Design · Mediu demonstrativ',search:'Caută produse',count:'produse',open:'Configurează produsul',empty:'Niciun produs găsit.',categories:'Categorii',all:'Toate',yes:'Da',no:'Nu'},en:{kicker:'ONLINE DIGITAL PRINTING',hero:'Your ideas. Our printing.',intro:'Business cards, leaflets, catalogues and more.',market:'Delivery in Romania only. Prices in RON.',flag:'Static preview · no real orders',notice:'Explore the existing catalogue and configurator. This version does not calculate prices, submit orders or collect data.',heading:'What are we printing today?',candidate:'Proposed options, subject to technical validation.',summary:'Configuration summary',footer:'PrintIdoo · by Kobol Design · Demonstration',search:'Search products',count:'products',open:'Configure product',empty:'No products found.',categories:'Categories',all:'All',yes:'Yes',no:'No'}};
 const tr=s=>I18N.translate(s,locale),name=p=>I18N.localizedName(p,locale);
 const make=(tag,s='',cls='')=>{const el=document.createElement(tag);el.textContent=s;if(cls)el.className=cls;return el;};
@@ -795,7 +859,7 @@ function renderTechnologyReview(){
  if(r.findings.length){const ul=make('ul');for(const code of r.findings)ul.append(make('li',t[code]));out.append(ul);}
  out.append(make('p',t.pending));out.hidden=false;out.dataset.priceReady=String(r.priceReady);
 }
-function validation(){const issues=Configurator.validateDraft(selected,draft);renderTechnologyReview();renderArtworkCheck();$('issues').replaceChildren(...issues.map(s=>make('li',I18N.localizedIssue(s,locale))));$('issues').hidden=!issues.length;$('summary').disabled=!!issues.length;$('draft-summary').hidden=true;}
+function validation(){const issues=Configurator.validateDraft(selected,draft);renderTechnologyReview();renderArtworkCheck();renderTemplate();$('issues').replaceChildren(...issues.map(s=>make('li',I18N.localizedIssue(s,locale))));$('issues').hidden=!issues.length;$('summary').disabled=!!issues.length;$('draft-summary').hidden=true;}
 function renderConfig(){if(!selected)return;$('config').hidden=false;$('config-title').textContent=name(selected);const out=$('dynamic-fields');out.replaceChildren();for(const f of Configurator.fields(selected,draft)){const label=make('label',tr(f.label));const input=make(f.type==='select'?'select':'input');input.dataset.field=f.key;if(f.type==='select'){for(const o of f.options){const option=make('option',tr(o.label));option.value=o.value;input.append(option)}input.value=String(draft[f.key])}else{input.type=f.type;if(f.type==='checkbox')input.checked=draft[f.key]===true;else{input.min=f.min;input.max=f.max;input.step=f.step;input.value=String(draft[f.key])}}const update=()=>{invalidateArtwork();draft=Configurator.changeDraft(selected,draft,f.key,f.type==='checkbox'?input.checked:f.type==='number'?input.valueAsNumber:input.value);if(f.type==='number')validation();else renderConfig()};if(f.type==='number')input.oninput=update;else input.onchange=update;label.append(input);out.append(label)}validation()}
 $('summary').onclick=()=>{if(!selected||Configurator.validateDraft(selected,draft).length)return;const dl=make('dl');for(const f of Configurator.fields(selected,draft)){const v=draft[f.key],option=f.options?.find(o=>o.value===v);dl.append(make('dt',tr(f.label)),make('dd',typeof v==='boolean'?(v?copy[locale].yes:copy[locale].no):tr(String(option?.label??v))))}$('draft-summary').replaceChildren(dl);$('draft-summary').hidden=false;};
 $('search').oninput=renderCatalog;for(const l of ['ro','en'])$('locale-'+l).onclick=()=>{locale=l;shell();renderCatalog();renderConfig()};shell();renderCatalog();
