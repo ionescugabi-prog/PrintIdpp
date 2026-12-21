@@ -39,6 +39,25 @@
           @for(issue of state.issues(); track $index) { <li>{{issue}}</li> }
         </ul>
         <button id="summary" class="secondary" [disabled]="!!state.issues().length" (click)="state.showSummary()">{{state.words()['summary']}}</button>
+        <section id="template-panel" class="artwork-panel" aria-labelledby="template-title">
+          <h3 id="template-title">{{templateWords().title}}</h3>
+          <p id="template-note">{{templateWords().note}}</p>
+          <p id="template-dimensions" role="status">{{templateDescription()}}</p>
+          <button type="button" class="secondary" id="template-download" [disabled]="templateDisabled()" (click)="downloadTemplate(true)">{{templateWords().guide}}</button>
+          <button type="button" class="secondary" id="template-clean" [disabled]="templateDisabled()" (click)="downloadTemplate(false)">{{templateWords().clean}}</button>
+        </section>
+        <section id="artwork-check" class="artwork-panel" style="max-width:520px;overflow-wrap:anywhere" aria-labelledby="artwork-title">
+          <h3 id="artwork-title">{{artworkWords().title}}</h3>
+          <p id="artwork-privacy">{{artworkWords().privacy}}</p>
+          <label for="artwork-pdf" id="artwork-label">{{artworkWords().label}}</label>
+          <input #artworkFile id="artwork-pdf" type="file" accept=".pdf,application/pdf" aria-describedby="artwork-privacy artwork-result" (change)="selectArtwork($event)">
+          <button id="artwork-clear" type="button" class="secondary" [hidden]="artwork().code === 'empty'" (click)="clearArtwork()">{{artworkWords().clear}}</button>
+          <div id="artwork-result" role="status" aria-live="polite" aria-atomic="true" [attr.data-status]="artwork().code" data-press-ready="false">
+            @if(artworkFilename()) { <p>{{artworkFilename()}}</p> }
+            <p>{{artworkWords()[artwork().code]}}</p>
+            <p>{{artworkWords().pending}}</p>
+          </div>
+        </section>
         @if(state.summary()) {
           <div id="draft-summary"><dl>
             @for(f of state.fields(); track f.key) { <dt>{{state.tr(f.label)}}</dt><dd>{{state.display(f)}}</dd> }

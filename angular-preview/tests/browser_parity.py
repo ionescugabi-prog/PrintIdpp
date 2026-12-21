@@ -27,6 +27,8 @@ def compare_fields(old, new, context):
     assert a == b, (context, a, b)
     assert old.locator("#issues").inner_text() == new.locator("#issues").inner_text(), context
     assert old.locator("#summary").is_enabled() == new.locator("#summary").is_enabled(), context
+    assert old.locator("#template-download").is_enabled() == new.locator("#template-download").is_enabled(), context
+    assert old.locator("#template-dimensions").inner_text() == new.locator("#template-dimensions").inner_text(), context
 
 with TemporaryDirectory() as directory:
     site = Path(directory)
@@ -79,6 +81,39 @@ with TemporaryDirectory() as directory:
                 expect(page.locator("#draft-summary")).to_be_visible()
             expect(new.locator("#draft-summary dt")).to_have_text(old.locator("#draft-summary dt").all_text_contents())
             expect(new.locator("#draft-summary dd")).to_have_text(old.locator("#draft-summary dd").all_text_contents())
+            downloads = []
+            for page in [old, new]:
+                pdf = page.locator("#artwork-pdf")
+                result = page.locator("#artwork-result")
+                assert pdf.is_visible()
+                pdf.set_input_files({"name":"markers.pdf","mimeType":"application/pdf","buffer":b"%PDF-1.7\n%%EOF\n"})
+                expect(result).to_have_attribute("data-status", "candidate")
+                expect(result).to_have_attribute("data-press-ready", "false")
+                page.locator("#locale-ro").click()
+                expect(result).to_have_attribute("data-status", "candidate")
+                expect(result).to_contain_text("markers.pdf")
+                page.locator('[data-field="quantity"]').fill("501")
+                expect(result).to_have_attribute("data-status", "stale")
+                assert pdf.evaluate("el => el.files.length") == 0
+                page.locator("#artwork-clear").click()
+                expect(result).to_have_attribute("data-status", "empty")
+                pdf.set_input_files({"name":"bad.pdf","mimeType":"application/pdf","buffer":b"not a PDF"})
+                expect(result).to_have_attribute("data-status", "header")
+                page.locator("#artwork-clear").click()
+                artifacts = []
+                for button in ["#template-download", "#template-clean"]:
+                    with page.expect_download() as downloaded:
+                        page.locator(button).click()
+                    artifact = downloaded.value
+                    assert artifact.suggested_filename.startswith("printidoo-business-card-90x50-")
+                    artifacts.append(Path(artifact.path()).read_bytes())
+                downloads.append(artifacts)
+                page.locator("#search").fill("")
+                page.locator('[data-product="leaflet"]').click()
+                expect(result).to_have_attribute("data-status", "empty")
+            assert downloads[0] == downloads[1], "PDF bytes differ between legacy and Angular"
+            assert downloads[0][0] != downloads[0][1]
+            print("PRINTIDOO_ARTWORK_PARITY=PASS: local markers, stale/reset, locale, identical guide/blank PDF", flush=True)
             for page in [old, new]:
                 page.locator("#search").fill("")
                 page.set_viewport_size({"width": 390, "height": 844})

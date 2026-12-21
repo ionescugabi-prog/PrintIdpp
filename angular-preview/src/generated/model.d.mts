@@ -10,3 +10,13 @@ export const Client: { filterProducts(c: Catalog, category: string, search: stri
 export const Configurator: { newDraft(p: Product): Draft; fields(p: Product, d: Draft): Field[]; validateDraft(p: Product, d: Draft): string[]; changeDraft(p: Product, d: Draft, key: string, value: Value): Draft };
 export const catalog: Catalog;
 export const copy: Record<Locale, Record<string, string>>;
+
+export type MarkerStatus = 'extension' | 'size' | 'header' | 'tail' | 'unreadable' | 'candidate';
+export type ArtworkStatus = MarkerStatus | 'empty' | 'checking' | 'stale';
+export const artworkCopy: Record<Locale, Record<ArtworkStatus | 'title' | 'privacy' | 'label' | 'clear' | 'pending', string>>;
+export function inspectArtworkMarkers(file: File): Promise<MarkerStatus>;
+export interface ValidTemplate { w: number; h: number; b: number; safe: number; folds: number[]; master: boolean; }
+export type TemplateGeometry = ValidTemplate | {error: 'invalid' | 'tiny'};
+export const templateCopy: Record<Locale, Record<'title'|'note'|'guide'|'clean'|'invalid'|'tiny'|'fold'|'master'|'error', string>>;
+export function templateGeometry(p: Product | null, d: Draft | null): TemplateGeometry;
+export function buildArtworkTemplate(g: ValidTemplate, guides: boolean): string;
