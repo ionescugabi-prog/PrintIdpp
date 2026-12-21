@@ -15,5 +15,5 @@ const artworkEnd = script.indexOf('// END PUBLIC ARTWORK MODEL\n', artworkStart)
 if (artworkStart < modelEnd || artworkEnd <= artworkStart || script.indexOf('// BEGIN PUBLIC ARTWORK MODEL', artworkStart + 1) !== -1) throw Error('Preview artwork model boundaries changed: review extraction');
 const generated = join(root, 'src/generated');
 mkdirSync(generated, { recursive: true });
-writeFileSync(join(generated, 'model.mjs'), '// Generated from public preview/index.html. Do not edit.\n'+script.slice(0, modelEnd)+'\n'+script.slice(copyStart,copyEnd)+'\n'+script.slice(artworkStart,artworkEnd)+'\nexport { I18N, Client, Configurator, catalog, copy, artworkCopy, inspectArtworkMarkers, templateCopy, templateGeometry, buildArtworkTemplate };\n');
+writeFileSync(join(generated, 'model.mjs'), '// Generated from public preview/index.html. Do not edit.\n'+script.slice(0, modelEnd)+'\n'+script.slice(copyStart,copyEnd)+'\n'+script.slice(artworkStart,artworkEnd)+'\nexport { I18N, Client, Configurator, catalog, copy, artworkCopy, inspectArtworkMarkers, templateCopy, templateGeometry, artworkGeometry, buildArtworkTemplate };\n');
 writeFileSync(join(generated, 'preview.css'), css+'\npi-root,pi-storefront{display:block}\n');

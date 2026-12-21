@@ -744,19 +744,27 @@ const templateCopy={
 };
 function templateGeometry(p,d){
  if(!p||!d||Configurator.validateDraft(p,d).length||!["flat","folded","saddle","wire"].includes(d.profile)||d.round||d.microperf||d.crease)return {error:"invalid"};
- const w=d.widthMm,h=d.heightMm,b=2,safe=3;
+ return artworkGeometry({w:d.widthMm,h:d.heightMm,b:2,safe:3,profile:d.profile,foldType:d.foldType});
+}
+// Shared physical geometry, independent of demo or quote policy.
+function artworkGeometry({w,h,b,safe,profile,foldType}={}){
+ if(![w,h,b,safe].every(Number.isFinite)||w<=0||h<=0||w>2000||h>2000||b<0||b>20||safe<0||safe>20||!["flat","folded","saddle","wire"].includes(profile))return {error:"invalid"};
  if(w<=2*safe||h<=2*safe)return {error:"tiny"};
  const folds=[];
- if(d.profile==="folded"){
-  const n=d.foldType==="Bifold"?2:3;
+ if(profile==="folded"){
+  const n=foldType==="Bifold"?2:3;
+  if(!["Bifold","Trifold","Z"].includes(foldType))return {error:"invalid"};
   if(w/n<=2*safe)return {error:"tiny"};
   for(let i=1;i<n;i++)folds.push(w*i/n);
  }
- return {w,h,b,safe,folds,master:["saddle","wire"].includes(d.profile)};
+ return {w,h,b,safe,folds,master:["saddle","wire"].includes(profile)};
 }
 // ASCII-only vector PDF. All offsets are byte offsets, since every character is ASCII.
 // Guides are visible artwork: the separate clean template contains no marks.
-function buildArtworkTemplate(g,guides){
+function buildArtworkTemplate(g,guides,pages=1){
+ if(!Number.isInteger(pages)||pages<1||pages>200||typeof guides!=="boolean"||!g||![g.w,g.h,g.b,g.safe].every(Number.isFinite)||g.w<=0||g.h<=0||g.w>2000||g.h>2000||g.b<0||g.b>20||g.safe<0||g.safe>20||g.h<=2*g.safe||!Array.isArray(g.folds)||g.folds.length>2)throw new RangeError("Invalid template geometry or page count");
+ const edges=[0,...g.folds,g.w];
+ if(!edges.every(Number.isFinite)||edges.slice(1).some((edge,i)=>edge-edges[i]<=2*g.safe))throw new RangeError("Invalid template panels");
  const pt=n=>(n*72/25.4).toFixed(5);
  const W=pt(g.w+2*g.b),H=pt(g.h+2*g.b),x=pt(g.b),y=pt(g.b);
  const trim=[x,y,pt(g.b+g.w),pt(g.b+g.h)].join(" ");
@@ -773,15 +781,19 @@ function buildArtworkTemplate(g,guides){
  const stream=commands.join("\n")+"\n";
  const objects=[
  "<< /Type /Catalog /Pages 2 0 R >>",
- "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
- "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /CropBox [0 0 "+W+" "+H+"] /BleedBox [0 0 "+W+" "+H+"] /TrimBox ["+trim+"] /Resources << >> /Contents 4 0 R >>",
- "<< /Length "+stream.length+" >>\nstream\n"+stream+"endstream",
- "<< /Title (PrintIdoo demonstration "+(guides?"GUIDES - NOT FOR PRESS - REMOVE BEFORE PRINT":"blank artwork master")+") /Subject (Not production approved; 1:1 template) >>"
+ "<< /Type /Pages /Kids ["+Array.from({length:pages},(_,i)=>(3+2*i)+" 0 R").join(" ")+"] /Count "+pages+" >>"
  ];
+ for(let i=0;i<pages;i++)objects.push(
+ "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /CropBox [0 0 "+W+" "+H+"] /BleedBox [0 0 "+W+" "+H+"] /TrimBox ["+trim+"] /Resources << >> /Contents "+(4+2*i)+" 0 R >>",
+ "<< /Length "+stream.length+" >>\nstream\n"+stream+"endstream"
+ );
+ objects.push(
+ "<< /Title (PrintIdoo demonstration "+(guides?"GUIDES - NOT FOR PRESS - REMOVE BEFORE PRINT":"blank artwork master")+") /Subject (Not production approved; 1:1 template) >>"
+ );
  let pdf="%PDF-1.4\n",offsets=[0];
  for(const [i,o] of objects.entries()){offsets.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n";}
  const start=pdf.length;
- pdf+="xref\n0 "+offsets.length+"\n0000000000 65535 f \n"+offsets.slice(1).map(n=>String(n).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size "+offsets.length+" /Root 1 0 R /Info 5 0 R >>\nstartxref\n"+start+"\n%%EOF\n";
+ pdf+="xref\n0 "+offsets.length+"\n0000000000 65535 f \n"+offsets.slice(1).map(n=>String(n).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size "+offsets.length+" /Root 1 0 R /Info "+(2*pages+3)+" 0 R >>\nstartxref\n"+start+"\n%%EOF\n";
  return pdf;
 }
 // END PUBLIC ARTWORK MODEL

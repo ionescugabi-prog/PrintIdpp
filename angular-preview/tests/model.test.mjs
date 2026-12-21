@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { I18N, Client, Configurator, catalog, inspectArtworkMarkers, templateGeometry, buildArtworkTemplate } from '../src/generated/model.mjs';
+import { I18N, Client, Configurator, catalog, inspectArtworkMarkers, templateGeometry, artworkGeometry, buildArtworkTemplate } from '../src/generated/model.mjs';
 test('public demo catalog remains noncommercial and bilingual', () => {
  assert.equal(catalog.products.length, 40);
  assert.equal(catalog.categories.length, 10);
@@ -45,4 +45,27 @@ test('template geometry and PDF bytes are the existing public demo model', () =>
  const foldedDraft=Configurator.newDraft(folded);
  const geometry=templateGeometry(folded,foldedDraft);
  assert.ok(geometry.folds.length>=1);
+});
+
+test('shared 3mm geometry and bounded multi-page PDF object graph', () => {
+ const g=artworkGeometry({w:90,h:50,b:3,safe:3,profile:'flat'});
+ assert.deepEqual(g,{w:90,h:50,b:3,safe:3,folds:[],master:false});
+ for(const pages of [1,2,8,16,40,200]) for(const guides of [true,false]){
+  const pdf=buildArtworkTemplate(g,guides,pages);
+  assert.equal((pdf.match(/\/Type \/Page /g)||[]).length,pages);
+  assert.equal((pdf.match(/\/TrimBox \[8\.50394 8\.50394 263\.62205 150\.23622\]/g)||[]).length,pages);
+  assert.ok(pdf.includes('/Count '+pages+' >>'));
+  assert.ok(pdf.includes('/Info '+(2*pages+3)+' 0 R'));
+  const start=Number(pdf.match(/startxref\n(\d+)/)[1]);
+  const xref=pdf.slice(start).split('\n');
+  for(let id=1;id<=2*pages+3;id++){
+   const off=Number(xref[id+2].slice(0,10));
+   assert.ok(pdf.slice(off).startsWith(id+' 0 obj\n'));
+  }
+  assert.equal((pdf.match(/1 0 0 RG/g)||[]).length,guides?pages:0);
+ }
+ for(const pages of [0,-1,1.5,201,NaN,'2']) assert.throws(()=>buildArtworkTemplate(g,true,pages),RangeError);
+ for(const bad of [{...g,w:Infinity},{...g,folds:[80,20]},{...g,safe:30}])assert.throws(()=>buildArtworkTemplate(bad,false),RangeError);
+ assert.equal(artworkGeometry({w:10,h:5,b:3,safe:3,profile:'flat'}).error,'tiny');
+ assert.equal(artworkGeometry({w:90,h:50,b:3,safe:3,profile:'unknown'}).error,'invalid');
 });

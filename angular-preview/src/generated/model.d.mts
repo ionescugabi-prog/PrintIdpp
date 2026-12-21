@@ -19,4 +19,5 @@ export interface ValidTemplate { w: number; h: number; b: number; safe: number; 
 export type TemplateGeometry = ValidTemplate | {error: 'invalid' | 'tiny'};
 export const templateCopy: Record<Locale, Record<'title'|'note'|'guide'|'clean'|'invalid'|'tiny'|'fold'|'master'|'error', string>>;
 export function templateGeometry(p: Product | null, d: Draft | null): TemplateGeometry;
-export function buildArtworkTemplate(g: ValidTemplate, guides: boolean): string;
+export function artworkGeometry(input: {w:number; h:number; b:number; safe:number; profile:string; foldType?:string}): TemplateGeometry;
+export function buildArtworkTemplate(g: ValidTemplate, guides: boolean, pages?: number): string;
